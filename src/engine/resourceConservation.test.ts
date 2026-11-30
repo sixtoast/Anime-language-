@@ -4,6 +4,7 @@ import {
   reconcileResourceBalance,
   reconcileResourceAccountSet,
   type ConservationContractInput,
+  type ConservationBoundaryEvidenceScope,
   type ConservationQuantity,
   type ConservationLossQuantity,
   type ResourceReconciliationInput,
@@ -37,33 +38,54 @@ const lossQuantity = (
   ...overrides
 });
 
-const contract = (overrides: Partial<ConservationContractInput> = {}): ConservationContractInput & { preflightContractVersionRef: string } => ({
-  contractId: "conservation-v1",
-  preflightContractVersionRef: "resource-contract:v1",
-  resourceKind: "mana-token",
-  unit: "tick",
-  unitContractId: "mana-tick-v1",
-  systemBoundary: "bounded-test-system",
-  validInterval: { start: "2026-01-01T00:00:00Z", end: "2027-01-01T00:00:00Z" },
-  evaluationTime: "2026-06-01T00:00:00Z",
-  invariant: "SCALAR-ADDITIVE-BALANCE",
-  toleranceTicks: 0,
-  contractEvidence: "PASS",
-  contractEvidenceRef: "contract:evidence",
-  boundaryEvidence: "PASS",
-  boundaryEvidenceRef: "boundary:evidence",
-  uncertaintyRuleRef: "uncertainty-rule:v1",
-  uncertaintyPolicyEvidence: "PASS",
-  uncertaintyPolicyEvidenceRef: "uncertainty:evidence",
-  openingState: [quantity(100)],
-  sources: [quantity(20)],
-  permittedInputs: [],
-  closingState: [quantity(110)],
-  sinks: [],
-  permittedOutputs: [quantity(10)],
-  declaredLosses: [],
-  ...overrides
-});
+const contract = (overrides: Partial<ConservationContractInput> = {}): ConservationContractInput & { preflightContractVersionRef: string } => {
+  const base: ConservationContractInput & { preflightContractVersionRef: string } = {
+    contractId: "conservation-v1",
+    preflightContractVersionRef: "resource-contract:v1",
+    resourceKind: "mana-token",
+    unit: "tick",
+    unitContractId: "mana-tick-v1",
+    systemBoundary: "bounded-test-system",
+    validInterval: { start: "2026-01-01T00:00:00Z", end: "2027-01-01T00:00:00Z" },
+    evaluationTime: "2026-06-01T00:00:00Z",
+    invariant: "SCALAR-ADDITIVE-BALANCE",
+    toleranceTicks: 0,
+    contractEvidence: "PASS",
+    contractEvidenceRef: "contract:evidence",
+    boundaryEvidence: "PASS",
+    boundaryEvidenceRef: "boundary:evidence",
+    boundaryEvidenceScope: {
+      contractId: "conservation-v1",
+      resourceKind: "mana-token",
+      unit: "tick",
+      unitContractId: "mana-tick-v1",
+      systemBoundary: "bounded-test-system",
+      validInterval: { start: "2026-01-01T00:00:00Z", end: "2027-01-01T00:00:00Z" }
+    },
+    uncertaintyRuleRef: "uncertainty-rule:v1",
+    uncertaintyPolicyEvidence: "PASS",
+    uncertaintyPolicyEvidenceRef: "uncertainty:evidence",
+    openingState: [quantity(100)],
+    sources: [quantity(20)],
+    permittedInputs: [],
+    closingState: [quantity(110)],
+    sinks: [],
+    permittedOutputs: [quantity(10)],
+    declaredLosses: []
+  };
+  const merged = { ...base, ...overrides };
+  return {
+    ...merged,
+    boundaryEvidenceScope: overrides.boundaryEvidenceScope ?? {
+      contractId: merged.contractId,
+      resourceKind: merged.resourceKind,
+      unit: merged.unit,
+      unitContractId: merged.unitContractId,
+      systemBoundary: merged.systemBoundary,
+      validInterval: { ...merged.validInterval }
+    }
+  };
+};
 
 const accounts = (): ResourceReconciliationAccount[] => [{
   accountId: "account-a",
@@ -366,6 +388,60 @@ describe("Arcane Incantations v1.9 conservation and reconciliation", () => {
       permittedOutputs: []
     }));
     expect(explicitZero.outcome).toBe("CONSERVATION-SATISFIED");
+  });
+
+  it("[RES19-CONS-011] binds boundary evidence to the exact contract and interval scope", () => {
+    const base = contract();
+    const offsetEquivalent = contract({
+      boundaryEvidenceScope: {
+        ...base.boundaryEvidenceScope,
+        validInterval: {
+          start: "2025-12-31T19:00:00-05:00",
+          end: "2026-12-31T19:00:00-05:00"
+        }
+      }
+    });
+    expect(evaluateConservationContract(offsetEquivalent).outcome).toBe("CONSERVATION-SATISFIED");
+
+    const mismatches: Partial<ConservationBoundaryEvidenceScope>[] = [
+      { contractId: "other-contract" },
+      { resourceKind: "other-resource" },
+      { unit: "other-unit" },
+      { unitContractId: "other-unit-contract" },
+      { systemBoundary: "other-boundary" },
+      { validInterval: { start: "2026-01-02T00:00:00Z", end: "2027-01-01T00:00:00Z" } }
+    ];
+    for (const mismatch of mismatches) {
+      const result = evaluateConservationContract(contract({
+        boundaryEvidenceScope: { ...base.boundaryEvidenceScope, ...mismatch }
+      }));
+      expect(result.outcome).toBe("CONSERVATION-UNRESOLVED");
+      expect(result.diagnostics).toContainEqual(expect.objectContaining({
+        code: "CONSERVATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH"
+      }));
+    }
+
+    const malformed = evaluateConservationContract(contract({
+      boundaryEvidenceScope: {} as unknown as ConservationBoundaryEvidenceScope
+    }));
+    expect(malformed.outcome).toBe("CONSERVATION-INVALID-CONTRACT");
+
+    const accountMismatch = reconcileResourceBalance(reconciliation({
+      contract: contract({
+        boundaryEvidenceScope: { ...base.boundaryEvidenceScope, systemBoundary: "other-boundary" }
+      })
+    }));
+    expect(accountMismatch.outcome).toBe("UNRESOLVED");
+    expect(accountMismatch.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH"
+    }));
+
+    const accountMalformed = reconcileResourceBalance(reconciliation({
+      contract: contract({
+        boundaryEvidenceScope: {} as unknown as ConservationBoundaryEvidenceScope
+      })
+    }));
+    expect(accountMalformed.outcome).toBe("INVALID-RECONCILIATION");
   });
 
   it("[RES19-RECON-001] derives the expected account balance from the confirmed ledger projection", () => {

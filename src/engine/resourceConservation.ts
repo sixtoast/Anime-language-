@@ -26,6 +26,21 @@ export interface ConservationLossQuantity extends ConservationQuantity {
   permittedPathwayEvidenceRef: string;
 }
 
+/**
+ * Caller-supplied scope metadata for boundary evidence. Matching this scope
+ * prevents evidence for another contract/boundary/interval being reused; it
+ * does not authenticate the evidence or prove that every relevant exchange
+ * has been discovered.
+ */
+export interface ConservationBoundaryEvidenceScope {
+  contractId: string;
+  resourceKind: string;
+  unit: string;
+  unitContractId: string;
+  systemBoundary: string;
+  validInterval: { start: string; end: string };
+}
+
 export interface ConservationContractInput {
   contractId: string;
   resourceKind: string;
@@ -40,6 +55,7 @@ export interface ConservationContractInput {
   contractEvidenceRef: string;
   boundaryEvidence: ConservationEvidence;
   boundaryEvidenceRef: string;
+  boundaryEvidenceScope: ConservationBoundaryEvidenceScope;
   uncertaintyRuleRef: string;
   uncertaintyPolicyEvidence: ConservationEvidence;
   uncertaintyPolicyEvidenceRef: string;
@@ -79,6 +95,7 @@ const CONSERVATION_LIMITATIONS = [
   "The valid-interval endpoint inclusion semantics are not declared; evaluation at either exact endpoint remains unresolved.",
   "Timestamp comparisons preserve up to nine fractional-second digits and equivalent explicit offsets; timestamp provenance and clock accuracy remain caller-supplied and unauthenticated.",
   "Evidence states and references are caller-supplied; this evaluator checks required references but does not authenticate sources, boundaries, measurements, contracts or uncertainty rules.",
+  "Boundary evidence must identify the exact contract, resource, unit contract, named system boundary and valid interval. A matching caller-supplied scope is not authenticated proof of completeness and cannot discover omitted exchanges.",
   "Declared losses require caller-supplied permitted-pathway references and passing evidence; those references are not authenticated or resolved against external contract content.",
   "A satisfied balance is an accounting result under the named contract, not proof of a physical law, mechanism, authorisation, execution or successful effect.",
   "No ledger entries or account balances are changed; discrepancies remain visible for separate review."
@@ -86,6 +103,39 @@ const CONSERVATION_LIMITATIONS = [
 
 const nonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.trim().length > 0;
+
+function isBoundaryEvidenceScope(value: unknown): value is ConservationBoundaryEvidenceScope {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  const scope = value as Partial<ConservationBoundaryEvidenceScope>;
+  return nonEmptyString(scope.contractId) &&
+    nonEmptyString(scope.resourceKind) &&
+    nonEmptyString(scope.unit) &&
+    nonEmptyString(scope.unitContractId) &&
+    nonEmptyString(scope.systemBoundary) &&
+    !!scope.validInterval &&
+    typeof scope.validInterval === "object" &&
+    isIsoTime(scope.validInterval.start) &&
+    isIsoTime(scope.validInterval.end) &&
+    compareIsoTimes(scope.validInterval.start, scope.validInterval.end) < 0;
+}
+
+type ConservationBoundaryScopeTarget = Pick<
+  ConservationContractInput,
+  "contractId" | "resourceKind" | "unit" | "unitContractId" | "systemBoundary" | "validInterval"
+>;
+
+function boundaryEvidenceScopeMatches(
+  scope: ConservationBoundaryEvidenceScope,
+  contract: ConservationBoundaryScopeTarget
+): boolean {
+  return scope.contractId === contract.contractId &&
+    scope.resourceKind === contract.resourceKind &&
+    scope.unit === contract.unit &&
+    scope.unitContractId === contract.unitContractId &&
+    scope.systemBoundary === contract.systemBoundary &&
+    compareIsoTimes(scope.validInterval.start, contract.validInterval.start) === 0 &&
+    compareIsoTimes(scope.validInterval.end, contract.validInterval.end) === 0;
+}
 
 const safeTicks = (value: unknown): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
@@ -211,6 +261,7 @@ export function evaluateConservationContract(
       !isIsoTime(contract.validInterval.start) || !isIsoTime(contract.validInterval.end) ||
       !isIsoTime(contract.evaluationTime) ||
       !nonEmptyString(contract.contractEvidenceRef) || !nonEmptyString(contract.boundaryEvidenceRef) ||
+      !isBoundaryEvidenceScope(contract.boundaryEvidenceScope) ||
       !nonEmptyString(contract.uncertaintyRuleRef) || !nonEmptyString(contract.uncertaintyPolicyEvidenceRef) ||
       compareIsoTimes(contract.validInterval.start, contract.validInterval.end) >= 0 ||
       compareIsoTimes(contract.evaluationTime, contract.validInterval.start) < 0 ||
@@ -218,6 +269,20 @@ export function evaluateConservationContract(
       !safeTicks(contract.toleranceTicks)) {
     return invalid("CONSERVATION-CONTRACT-INVALID", "Contract identity, resource, unit contract, boundary, valid interval, evaluation time and explicit non-negative tolerance are required.");
   }
+  if (!boundaryEvidenceScopeMatches(contract.boundaryEvidenceScope, contract)) {
+    diagnostics.push({
+      code: "CONSERVATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH",
+      message: "Boundary evidence must identify the exact conservation contract, resource, unit contract, named system boundary and valid interval; a scope mismatch remains unresolved."
+    });
+    return {
+      outcome: "CONSERVATION-UNRESOLVED",
+      contractId: contract.contractId,
+      toleranceTicks: contract.toleranceTicks,
+      diagnostics,
+      limitations: [...CONSERVATION_LIMITATIONS]
+    };
+  }
+
   if (compareIsoTimes(contract.evaluationTime, contract.validInterval.start) === 0 ||
       compareIsoTimes(contract.evaluationTime, contract.validInterval.end) === 0) {
     diagnostics.push({
@@ -317,6 +382,7 @@ export type ResourceReconciliationContract = Pick<
   | "contractEvidenceRef"
   | "boundaryEvidence"
   | "boundaryEvidenceRef"
+  | "boundaryEvidenceScope"
   | "uncertaintyRuleRef"
   | "uncertaintyPolicyEvidence"
   | "uncertaintyPolicyEvidenceRef"
@@ -407,7 +473,7 @@ const RECONCILIATION_LIMITATIONS = [
   "Expected balance is derived by projecting the supplied accounts and events; the projection and evidence are caller-supplied and are not authenticated.",
   "Only one account with an exact resource, unit and unit-contract match is compared; no conversion or multi-account invariant is inferred.",
   "The comparison uses only the tolerance declared by the conservation contract; a separate caller-supplied reconciliation tolerance is not accepted.",
-  "The named contract must have passing contract, boundary and uncertainty-policy evidence, but this evaluator does not authenticate or interpret those sources.",
+  "The named contract must have passing contract, boundary and uncertainty-policy evidence, and boundary evidence must match the exact contract/resource/unit/boundary/interval scope. These caller-supplied assertions are not authenticated and do not prove boundary completeness.",
   "Measurement method, time, uncertainty and provenance are caller-supplied; the evaluator checks required references and timestamp format but does not authenticate them.",
   "Timestamp comparisons preserve up to nine fractional-second digits and equivalent explicit offsets; timestamp provenance and clock accuracy remain caller-supplied and unauthenticated.",
   "Per-observation acceptance under the uncertainty policy is caller-supplied evidence; the evaluator requires PASS but does not interpret or authenticate the policy decision.",
@@ -479,6 +545,7 @@ export function reconcileResourceBalance(
       compareIsoTimes(input.contract.validInterval.start, input.contract.validInterval.end) >= 0 ||
       !nonEmptyString(input.contract.contractEvidenceRef) ||
       !nonEmptyString(input.contract.boundaryEvidenceRef) ||
+      !isBoundaryEvidenceScope(input.contract.boundaryEvidenceScope) ||
       !nonEmptyString(input.contract.uncertaintyRuleRef) ||
       !nonEmptyString(input.contract.uncertaintyPolicyEvidenceRef) ||
       !safeTicks(input.contract.toleranceTicks) ||
@@ -496,6 +563,13 @@ export function reconcileResourceBalance(
       !isConservationEvidence(input.eventBatchEvidence.completenessEvidence) ||
       !nonEmptyString(input.eventBatchEvidence.completenessEvidenceRef)) {
     return invalid("RECONCILIATION-RECORD-INVALID", "Reconciliation identity, contract boundary, interval and safe non-negative contract tolerance, evidence references, account/event records, valid observation time and evidence reference are required.");
+  }
+
+  if (!boundaryEvidenceScopeMatches(input.contract.boundaryEvidenceScope, input.contract)) {
+    return unresolved(
+      "RECONCILIATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH",
+      "Boundary evidence must identify the exact conservation contract, resource, unit contract, named system boundary and valid interval; a scope mismatch remains unresolved."
+    );
   }
 
   if (!nonEmptyString(input.contract.preflightContractVersionRef) ||
