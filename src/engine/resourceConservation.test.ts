@@ -475,8 +475,14 @@ describe("Arcane Incantations v1.9 conservation and reconciliation", () => {
   });
 
   it("[RES19-RECON-004] requires the selected account to match the declared contract", () => {
+    const mismatchedContract = contract();
+    mismatchedContract.unitContractId = "other-unit-contract";
+    mismatchedContract.boundaryEvidenceScope = {
+      ...mismatchedContract.boundaryEvidenceScope,
+      unitContractId: "other-unit-contract"
+    };
     expect(reconcileResourceBalance(reconciliation({
-      contract: { ...contract(), unitContractId: "other-unit-contract" }
+      contract: mismatchedContract
     })).outcome).toBe("INVALID-RECONCILIATION");
     expect(reconcileResourceBalance(reconciliation({ accounts: [] })).outcome)
       .toBe("INVALID-RECONCILIATION");
