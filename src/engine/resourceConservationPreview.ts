@@ -94,6 +94,14 @@ function sampleContract(scenario: ResourceConservationPreviewScenario): Conserva
     contractEvidenceRef: "preview:contract-evidence",
     boundaryEvidence: "PASS",
     boundaryEvidenceRef: "preview:boundary-evidence",
+    boundaryEvidenceScope: {
+      contractId: "preview-sample-conservation-contract",
+      resourceKind: SAMPLE_RESOURCE_KIND,
+      unit: SAMPLE_UNIT,
+      unitContractId: SAMPLE_UNIT_CONTRACT,
+      systemBoundary: "preview-sample-account-boundary",
+      validInterval: { ...SAMPLE_INTERVAL }
+    },
     uncertaintyRuleRef: "preview:uncertainty-rule",
     uncertaintyPolicyEvidence: "PASS",
     uncertaintyPolicyEvidenceRef: "preview:uncertainty-policy-evidence",

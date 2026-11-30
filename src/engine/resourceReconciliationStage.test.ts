@@ -42,6 +42,14 @@ function reconciliationInput(): ResourceReconciliationStageInput {
     contractEvidenceRef: "contract:evidence",
     boundaryEvidence: "PASS",
     boundaryEvidenceRef: "boundary:evidence",
+    boundaryEvidenceScope: {
+      contractId: "conservation-stage-v1",
+      resourceKind: "mana-token",
+      unit: "tick",
+      unitContractId: "mana-tick-v1",
+      systemBoundary: "bounded-transfer-system",
+      validInterval: { ...validInterval }
+    },
     uncertaintyRuleRef: "uncertainty:rule",
     uncertaintyPolicyEvidence: "PASS",
     uncertaintyPolicyEvidenceRef: "uncertainty:policy",
@@ -321,6 +329,23 @@ describe("bounded v1.9 resource reconciliation stage", () => {
       requiredAmount: 0.125
     };
     expect(evaluateResourceReconciliationStage(fractional).outcome).toBe("RESOURCE-RECONCILED");
+  });
+
+  it("[RES19-STAGE-010] keeps a mismatched boundary-evidence scope unresolved", () => {
+    const input = reconciliationInput();
+    input.contract.boundaryEvidenceScope = {
+      ...input.contract.boundaryEvidenceScope,
+      systemBoundary: "different-boundary"
+    };
+
+    const result = evaluateResourceReconciliationStage(input);
+    expect(result.outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+    expect(result.diagnostics).toContainEqual(expect.objectContaining({
+      code: "CONSERVATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH"
+    }));
+    expect(result.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-BOUNDARY-EVIDENCE-SCOPE-MISMATCH"
+    }));
   });
 
 });

@@ -57,7 +57,7 @@ export interface ResourceReconciliationStageResult {
 
 const STAGE_LIMITATIONS = [
   "This coordinator is bounded to one resource kind, one exact unit contract, the explicitly supported scalar-additive invariant and one supplied account set.",
-  "Preflight, attempt, report, contract, batch-completeness and measurement evidence are caller-supplied; references are not authenticated or independently resolved.",
+  "Preflight, attempt, report, contract, batch-completeness and measurement evidence are caller-supplied; boundary-evidence scope is matched to the contract but its completeness and authenticity are not independently verified.",
   "Attempt and report evidence are required stage assertions; this coordinator does not start, inspect or control an executor and does not ingest a trusted report.",
   "Each account is compared independently using gross balance; no cross-account vector or other invariant is inferred.",
   "Transformations, cross-resource conversions, boundary discovery, uncertainty calculation, distributed consistency, reservation concurrency and recovery semantics remain outside this implementation.",
