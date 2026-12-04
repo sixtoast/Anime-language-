@@ -21,23 +21,25 @@ export function parseResourceAccountingFixtures(markdown: string): ResourceAccou
   const fixtures: ResourceAccountingFixture[] = [];
   for (const line of lines.slice(start + 2)) {
     const row = line.trim();
-    if (!row) break;
+    if (!row) {
+      if (fixtures.length !== 60) {
+        throw new Error("Incomplete resource accounting fixture table: expected 60 sequential rows, found " + fixtures.length + ".");
+      }
+      break;
+    }
     if (!row.startsWith("|") || !row.endsWith("|")) {
       throw new Error("Malformed resource accounting fixture row: " + line);
     }
     const cells = row.replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
-    if (cells.length !== 3 || !/^RES19-\d{2}$/.test(cells[0] ?? "") || !cells[1] || !cells[2]) {
-      throw new Error("Malformed resource accounting fixture row: " + line);
+    const expectedId = "RES19-" + String(fixtures.length + 1).padStart(2, "0");
+    if (cells.length !== 3 || cells[0] !== expectedId || !cells[1] || !cells[2]) {
+      throw new Error("Malformed or out-of-sequence resource accounting fixture row: " + line);
     }
-    fixtures.push({
-      id: cells[0],
-      caseDescription: cells[1],
-      expectedResult: cells[2]
-    });
+    fixtures.push({ id: cells[0], caseDescription: cells[1], expectedResult: cells[2] });
   }
-
-  const ids = fixtures.map((fixture) => fixture.id);
-  if (new Set(ids).size !== ids.length) throw new Error("Duplicate resource accounting fixture ID.");
+  if (fixtures.length !== 60) {
+    throw new Error("Incomplete resource accounting fixture table: expected 60 sequential rows, found " + fixtures.length + ".");
+  }
   return fixtures;
 }
 

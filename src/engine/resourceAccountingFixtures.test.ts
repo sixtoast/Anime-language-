@@ -78,4 +78,17 @@ describe("Arcane Incantations v1.9 resource-accounting specification fixtures", 
     const duplicate = resourceAccountingSpec.replace(secondRow!, secondRow!.replace("RES19-02", "RES19-01"));
     expect(() => parseResourceAccountingFixtures(duplicate)).toThrow("Duplicate resource accounting fixture ID");
   });
+
+  it("[RES19-TEST-011] rejects premature blank lines and incomplete fixture tables", () => {
+    const lines = resourceAccountingSpec.split(/\r?\n/);
+    const secondRowIndex = lines.findIndex((line) => line.startsWith("| RES19-02 |"));
+    expect(secondRowIndex).toBeGreaterThan(0);
+    const interrupted = lines.slice();
+    interrupted.splice(secondRowIndex, 0, "");
+    expect(() => parseResourceAccountingFixtures(interrupted.join("\n")))
+      .toThrow("Incomplete resource accounting fixture table");
+    const missing = lines.filter((line) => !line.startsWith("| RES19-60 |")).join("\n");
+    expect(() => parseResourceAccountingFixtures(missing))
+      .toThrow("Incomplete resource accounting fixture table");
+  });
 });
