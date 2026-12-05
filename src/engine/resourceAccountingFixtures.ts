@@ -36,7 +36,7 @@ export function parseResourceAccountingFixtures(markdown: string): ResourceAccou
     if (seenIds.has(id)) throw new Error("Duplicate resource accounting fixture ID.");
     const expectedId = "RES19-" + String(fixtures.length + 1).padStart(2, "0");
     if (cells.length !== 3 || id !== expectedId || !cells[1] || !cells[2]) {
-      throw new Error("Malformed or out-of-sequence resource accounting fixture row: " + line);
+      throw new Error("Malformed resource accounting fixture row (malformed or out-of-sequence): " + line);
     }
     seenIds.add(id);
     fixtures.push({ id, caseDescription: cells[1], expectedResult: cells[2] });
