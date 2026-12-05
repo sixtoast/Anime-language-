@@ -46,4 +46,49 @@ describe("Arcane Incantations v1.9 resource-accounting specification fixtures", 
     expect(resourceAccountingSpec).toContain("not evidence of an executable resource evaluator");
     expect(resourceAccountingSpec).toContain("No generic transformation from mana to energy");
   });
+
+  it("[RES19-TEST-008] rejects malformed fixture identifiers and incomplete row delimiters", () => {
+    const firstRow = resourceAccountingSpec.split(/\r?\n/).find((line) => line.startsWith("| RES19-01 |"));
+    const lastRow = resourceAccountingSpec.split(/\r?\n/).find((line) => line.startsWith("| RES19-60 |"));
+    expect(firstRow).toBeDefined();
+    expect(lastRow).toBeDefined();
+    expect(() => parseResourceAccountingFixtures(resourceAccountingSpec.replace(firstRow!, firstRow!.replace("RES19-01", "RES19-X1"))))
+      .toThrow("Malformed resource accounting fixture row");
+    expect(() => parseResourceAccountingFixtures(resourceAccountingSpec.replace(firstRow!, firstRow!.slice(1))))
+      .toThrow("Malformed resource accounting fixture row");
+    expect(() => parseResourceAccountingFixtures(resourceAccountingSpec.replace(lastRow!, lastRow!.slice(0, -1))))
+      .toThrow("Malformed resource accounting fixture row");
+  });
+
+  it("[RES19-TEST-009] rejects a malformed fixture table separator", () => {
+    const lines = resourceAccountingSpec.split(/\r?\n/);
+    const headerIndex = lines.findIndex((line) => line.trim() === "| ID | Case | Expected result |");
+    const separator = lines[headerIndex + 1];
+    expect(separator).toBeDefined();
+    const malformed = lines.slice();
+    malformed[headerIndex + 1] = separator.replace("---", "--");
+    expect(() => parseResourceAccountingFixtures(malformed.join("\n")))
+      .toThrow("Malformed resource accounting fixture table separator");
+  });
+
+  it("[RES19-TEST-010] rejects duplicate fixture identities", () => {
+    const lines = resourceAccountingSpec.split(/\r?\n/);
+    const secondRow = lines.find((line) => line.startsWith("| RES19-02 |"));
+    expect(secondRow).toBeDefined();
+    const duplicate = resourceAccountingSpec.replace(secondRow!, secondRow!.replace("RES19-02", "RES19-01"));
+    expect(() => parseResourceAccountingFixtures(duplicate)).toThrow("Duplicate resource accounting fixture ID");
+  });
+
+  it("[RES19-TEST-011] rejects premature blank lines and incomplete fixture tables", () => {
+    const lines = resourceAccountingSpec.split(/\r?\n/);
+    const secondRowIndex = lines.findIndex((line) => line.startsWith("| RES19-02 |"));
+    expect(secondRowIndex).toBeGreaterThan(0);
+    const interrupted = lines.slice();
+    interrupted.splice(secondRowIndex, 0, "");
+    expect(() => parseResourceAccountingFixtures(interrupted.join("\n")))
+      .toThrow("Incomplete resource accounting fixture table");
+    const missing = lines.filter((line) => !line.startsWith("| RES19-60 |")).join("\n");
+    expect(() => parseResourceAccountingFixtures(missing))
+      .toThrow("Incomplete resource accounting fixture table");
+  });
 });
