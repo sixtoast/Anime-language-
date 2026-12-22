@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   evaluateResourceReconciliationStage,
-  type ResourceReconciliationStageInput
+  type ResourceReconciliationStageInput,
+  type ResourceReportEvidence,
+  type ResourceStageEvidence
 } from "./resourceReconciliationStage";
 import type {
   ConservationContractInput,
