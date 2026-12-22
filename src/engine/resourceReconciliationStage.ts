@@ -156,25 +156,28 @@ export function evaluateResourceReconciliationStage(
     );
   }
 
-  if (!input.attemptEvidence ||
-      !isEvidenceState(input.attemptEvidence.state) ||
-      input.attemptEvidence.state !== "PASS" ||
-      !nonEmptyString(input.attemptEvidence.evidenceRef)) {
-    add(
-      "RECONCILIATION-ATTEMPT-EVIDENCE-UNRESOLVED",
-      "A passing attempt-stage evidence state and non-empty evidence reference are required."
-    );
-  }
+  let invalidStageEvidence = false;
+  const validateStageEvidence = (evidence: unknown, label: "ATTEMPT" | "REPORT"): boolean => {
+    if (!evidence || typeof evidence !== "object" || Array.isArray(evidence)) {
+      invalidStageEvidence = true;
+      add(`RECONCILIATION-${label}-EVIDENCE-INVALID`, `The ${label.toLowerCase()} evidence must be a record with a recognised state and non-empty evidence reference.`);
+      return false;
+    }
+    const record = evidence as { state?: unknown; evidenceRef?: unknown };
+    if (!isEvidenceState(record.state) || !nonEmptyString(record.evidenceRef)) {
+      invalidStageEvidence = true;
+      add(`RECONCILIATION-${label}-EVIDENCE-INVALID`, `The ${label.toLowerCase()} evidence has an invalid state or missing evidence reference.`);
+      return false;
+    }
+    if (record.state !== "PASS") {
+      add(`RECONCILIATION-${label}-EVIDENCE-UNRESOLVED`, `The ${label.toLowerCase()} evidence is ${record.state}; it cannot establish the required stage.`);
+      return false;
+    }
+    return true;
+  };
 
-  if (!input.reportEvidence ||
-      !isEvidenceState(input.reportEvidence.state) ||
-      input.reportEvidence.state !== "PASS" ||
-      !nonEmptyString(input.reportEvidence.evidenceRef)) {
-    add(
-      "RECONCILIATION-REPORT-EVIDENCE-UNRESOLVED",
-      "A passing resource-report evidence state and non-empty evidence reference are required."
-    );
-  }
+  validateStageEvidence(input.attemptEvidence, "ATTEMPT");
+  validateStageEvidence(input.reportEvidence, "REPORT");
 
   if (!preflightVersion ||
       !nonEmptyString(input.reportEvidence?.contractVersionRef) ||
@@ -221,6 +224,7 @@ export function evaluateResourceReconciliationStage(
   ];
 
   const invalidComponent =
+    invalidStageEvidence ||
     invalidPreflight ||
     conservation.outcome === "CONSERVATION-INVALID-CONTRACT" ||
     accountSetReconciliation.outcome === "INVALID-RECONCILIATION";
