@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   evaluateResourceReconciliationStage,
-  type ResourceReconciliationStageInput
+  type ResourceReconciliationStageInput,
+  type ResourceReportEvidence,
+  type ResourceStageEvidence
 } from "./resourceReconciliationStage";
 import type {
   ConservationContractInput,
@@ -321,6 +323,65 @@ describe("bounded v1.9 resource reconciliation stage", () => {
       requiredAmount: 0.125
     };
     expect(evaluateResourceReconciliationStage(fractional).outcome).toBe("RESOURCE-RECONCILED");
+  });
+
+  it("[RES19-STAGE-010] distinguishes malformed attempt evidence from a valid unresolved state", () => {
+    const malformed: unknown[] = [undefined, null, [], { state: "PENDING", evidenceRef: "attempt:evidence" }, { state: "PASS", evidenceRef: " " }];
+    for (const attemptEvidence of malformed) {
+      const input = reconciliationInput();
+      input.attemptEvidence = attemptEvidence as ResourceStageEvidence;
+      const result = evaluateResourceReconciliationStage(input);
+      expect(result.outcome).toBe("INVALID-RECONCILIATION");
+      expect(result.diagnostics).toContainEqual(expect.objectContaining({ code: "RECONCILIATION-ATTEMPT-EVIDENCE-INVALID" }));
+    }
+    const unresolved = reconciliationInput();
+    unresolved.attemptEvidence = { state: "UNKNOWN", evidenceRef: "attempt:unknown" };
+    expect(evaluateResourceReconciliationStage(unresolved).outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+  });
+
+  it("[RES19-STAGE-011] distinguishes malformed report evidence from a valid unresolved state", () => {
+    const malformed: unknown[] = [undefined, null, [], { state: "PENDING", evidenceRef: "report:evidence", contractVersionRef: "resource-contract:v1" }, { state: "PASS", evidenceRef: " ", contractVersionRef: "resource-contract:v1" }];
+    for (const reportEvidence of malformed) {
+      const input = reconciliationInput();
+      input.reportEvidence = reportEvidence as ResourceReportEvidence;
+      const result = evaluateResourceReconciliationStage(input);
+      expect(result.outcome).toBe("INVALID-RECONCILIATION");
+      expect(result.diagnostics).toContainEqual(expect.objectContaining({ code: "RECONCILIATION-REPORT-EVIDENCE-INVALID" }));
+    }
+    const unresolved = reconciliationInput();
+    unresolved.reportEvidence = { state: "UNAVAILABLE", evidenceRef: "report:unavailable", contractVersionRef: "resource-contract:v1" };
+    expect(evaluateResourceReconciliationStage(unresolved).outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+  });
+
+
+  it("[RES19-STAGE-012] preserves failed attempt and report evidence as unresolved accounting outcomes", () => {
+    const failedAttempt = reconciliationInput();
+    failedAttempt.attemptEvidence = { state: "FAIL", evidenceRef: "attempt:failed" };
+    const attemptResult = evaluateResourceReconciliationStage(failedAttempt);
+    expect(attemptResult.outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+    expect(attemptResult.attemptEvidenceState).toBe("FAIL");
+    expect(attemptResult.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-ATTEMPT-EVIDENCE-UNRESOLVED"
+    }));
+    expect(attemptResult.diagnostics).not.toContainEqual(expect.objectContaining({
+      code: "RESOURCE-RECONCILIATION-FAILED"
+    }));
+
+    const failedReport = reconciliationInput();
+    failedReport.reportEvidence = {
+      state: "FAIL",
+      evidenceRef: "report:failed",
+      contractVersionRef: "resource-contract:v1"
+    };
+    const reportResult = evaluateResourceReconciliationStage(failedReport);
+    expect(reportResult.outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+    expect(reportResult.reportEvidenceState).toBe("FAIL");
+    expect(reportResult.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-REPORT-EVIDENCE-UNRESOLVED"
+    }));
+    expect(reportResult.diagnostics).not.toContainEqual(expect.objectContaining({
+      code: "RESOURCE-RECONCILIATION-FAILED"
+    }));
   });
 
 });
