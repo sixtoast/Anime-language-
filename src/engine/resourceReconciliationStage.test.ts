@@ -353,4 +353,35 @@ describe("bounded v1.9 resource reconciliation stage", () => {
     expect(evaluateResourceReconciliationStage(unresolved).outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
   });
 
+
+  it("[RES19-STAGE-012] preserves failed attempt and report evidence as unresolved accounting outcomes", () => {
+    const failedAttempt = reconciliationInput();
+    failedAttempt.attemptEvidence = { state: "FAIL", evidenceRef: "attempt:failed" };
+    const attemptResult = evaluateResourceReconciliationStage(failedAttempt);
+    expect(attemptResult.outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+    expect(attemptResult.attemptEvidenceState).toBe("FAIL");
+    expect(attemptResult.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-ATTEMPT-EVIDENCE-UNRESOLVED"
+    }));
+    expect(attemptResult.diagnostics).not.toContainEqual(expect.objectContaining({
+      code: "RESOURCE-RECONCILIATION-FAILED"
+    }));
+
+    const failedReport = reconciliationInput();
+    failedReport.reportEvidence = {
+      state: "FAIL",
+      evidenceRef: "report:failed",
+      contractVersionRef: "resource-contract:v1"
+    };
+    const reportResult = evaluateResourceReconciliationStage(failedReport);
+    expect(reportResult.outcome).toBe("RESOURCE-OUTCOME-UNKNOWN");
+    expect(reportResult.reportEvidenceState).toBe("FAIL");
+    expect(reportResult.diagnostics).toContainEqual(expect.objectContaining({
+      code: "RECONCILIATION-REPORT-EVIDENCE-UNRESOLVED"
+    }));
+    expect(reportResult.diagnostics).not.toContainEqual(expect.objectContaining({
+      code: "RESOURCE-RECONCILIATION-FAILED"
+    }));
+  });
+
 });
