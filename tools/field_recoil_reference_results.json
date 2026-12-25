@@ -1,0 +1,33 @@
+{
+  "purpose": "dimensionless spatial refinement; fixed CFL ratio; no SI or mana conversion",
+  "results": [
+    {
+      "dx": 0.1,
+      "dt": 0.020000000000000004,
+      "body_momentum_change": -0.004104919915037092,
+      "field_momentum_change": 0.004105392920682599,
+      "momentum_residual": 4.7300564551266966e-7,
+      "relative_energy_residual": -0.000003411491702047325,
+      "body_position_change": 0.22003479908713375
+    },
+    {
+      "dx": 0.05,
+      "dt": 0.010000000000000002,
+      "body_momentum_change": -0.004105185962463222,
+      "field_momentum_change": 0.004105302108597497,
+      "momentum_residual": 1.1614613426580433e-7,
+      "relative_energy_residual": -8.093144358952722e-7,
+      "body_position_change": 0.22002591745239508
+    },
+    {
+      "dx": 0.025,
+      "dt": 0.005000000000000001,
+      "body_momentum_change": -0.004105251897970755,
+      "field_momentum_change": 0.004105280803581968,
+      "momentum_residual": 2.8905611210161553e-8,
+      "relative_energy_residual": -1.9959295548831606e-7,
+      "body_position_change": 0.22002369560456836
+    }
+  ],
+  "status": "diagnostic only; dimensionless toy model; not mana parameters or SI prediction"
+}

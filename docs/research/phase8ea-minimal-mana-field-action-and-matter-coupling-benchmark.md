@@ -134,13 +134,15 @@ T_M^{μν} = h_AB ∂^μ φ^A ∂^ν φ^B − η^{μν} L_M
 
 The symmetric tensor follows directly for this scalar multiplet. Its energy density is the Hamiltonian density above.
 
-In the same canonical convention, the spatial momentum density is represented by the conjugate momentum π_A = h_AB ∂_t φ^B and the spatial gradients:
+With metric signature (+,−,−,−), x⁰ = ct, and the contravariant stress-energy convention used above, the spatial momentum density is:
 
-g_M,i = π_A ∂_i φ^A
+T_M^{0i} = −π_A ∂_i φ^A,   where π_A = h_AB ∂_t φ^B
 
-The integrated field momentum is:
+The integrated contravariant spatial momentum is therefore:
 
-P_M,i = ∫ d³x g_M,i
+P_M^i = ∫ d³x T_M^{0i} = −∫ d³x π_A ∂_i φ^A
+
+The sign is tied to this metric and index convention; a lower-index spatial component carries the corresponding opposite sign. Use one convention consistently in force and momentum ledgers. **Correction recorded in Phase 8EB:** the earlier shorthand g_M,i = +π_A ∂_i φ^A in this section had the wrong sign for the stated contravariant T^{0i} convention.
 
 This is the key result for propulsion: a directed mana wave packet can carry nonzero field momentum. A symmetric standing wave or isotropic configuration may have zero net momentum even while storing energy. The relevant control target is not simply "more mana"; it is a prepared, directed field configuration with a calculable momentum flux.
 
