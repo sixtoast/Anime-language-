@@ -1,33 +1,66 @@
 {
-  "purpose": "dimensionless spatial refinement; fixed CFL ratio; no SI or mana conversion",
-  "results": [
+  "purpose": "dimensionless numerical reference; no SI or mana conversion",
+  "default_run": {
+    "body_position_t20": 0.18491674415727175,
+    "body_momentum_t20": -0.0015958753472972269,
+    "field_momentum_change_t20": 0.0015960125494358102,
+    "total_momentum_residual": 1.3720213859480523e-7,
+    "relative_energy_residual": -8.58325521324926e-7,
+    "body_position_peak_t10": 0.24276448710602477
+  },
+  "reverse_packet": {
+    "body_position_t20": -0.1849167441572724,
+    "body_momentum_t20": 0.001595875347297057,
+    "field_momentum_change_t20": -0.0015960125494356991,
+    "total_momentum_residual": -1.3720213865031639e-7,
+    "relative_energy_residual": -8.583255218214492e-7
+  },
+  "zero_coupling": {
+    "body_momentum_change": 0,
+    "field_momentum_change": 2.220446049250313e-16
+  },
+  "spatial_refinement": [
     {
       "dx": 0.1,
       "dt": 0.020000000000000004,
-      "body_momentum_change": -0.004104919915037092,
-      "field_momentum_change": 0.004105392920682599,
-      "momentum_residual": 4.7300564551266966e-7,
-      "relative_energy_residual": -0.000003411491702047325,
-      "body_position_change": 0.22003479908713375
+      "body_momentum_change": -0.001595411517543664,
+      "field_momentum_change": 0.001595968349978688,
+      "momentum_residual": 5.568324350224696e-7,
+      "relative_energy_residual": -0.000003606706180088327,
+      "body_position_change": 0.18492585413661503
     },
     {
       "dx": 0.05,
       "dt": 0.010000000000000002,
-      "body_momentum_change": -0.004105185962463222,
-      "field_momentum_change": 0.004105302108597497,
-      "momentum_residual": 1.1614613426580433e-7,
-      "relative_energy_residual": -8.093144358952722e-7,
-      "body_position_change": 0.22002591745239508
+      "body_momentum_change": -0.0015958753472971332,
+      "field_momentum_change": 0.0015960125494355604,
+      "momentum_residual": 1.3720213842827178e-7,
+      "relative_energy_residual": -8.583255210766643e-7,
+      "body_position_change": 0.1849167441572714
     },
     {
       "dx": 0.025,
       "dt": 0.005000000000000001,
-      "body_momentum_change": -0.004105251897970755,
-      "field_momentum_change": 0.004105280803581968,
-      "momentum_residual": 2.8905611210161553e-8,
-      "relative_energy_residual": -1.9959295548831606e-7,
-      "body_position_change": 0.22002369560456836
+      "body_momentum_change": -0.0015959907843804417,
+      "field_momentum_change": 0.0015960249600677212,
+      "momentum_residual": 3.417568728014686e-8,
+      "relative_energy_residual": -2.1185880881960894e-7,
+      "body_position_change": 0.18491446517827215
     }
   ],
-  "status": "diagnostic only; dimensionless toy model; not mana parameters or SI prediction"
+  "long_run": {
+    "body_momentum_t10": -0.007386427321950646,
+    "body_momentum_t20": -0.0015958753472971646,
+    "body_momentum_t40": 0.005454366453654261,
+    "body_position_t10": 0.24276448710602458,
+    "body_position_t20": 0.18491674415727194,
+    "body_position_t40": 0.24474473953184953,
+    "relative_energy_residual": -8.787132236206788e-7,
+    "total_momentum_residual": 2.0874577594254262e-8,
+    "finding": "transient recoil; momentum reverses sign in extended coupled evolution"
+  },
+  "tests": {
+    "passed": 7,
+    "total": 7
+  }
 }

@@ -21,6 +21,18 @@ class FieldRecoilPrototypeTests(unittest.TestCase):
         self.assertLess(result["changes"]["body_momentum"], 0.0)
         self.assertGreater(result["changes"]["field_momentum"], 0.0)
 
+    def test_body_has_transient_forward_excursion_before_recoil(self):
+        result = run(Model())
+        peak_position = max(item["body_position"] for item in result["trajectory"])
+        self.assertGreater(peak_position, result["changes"]["body_position"])
+        self.assertLess(result["changes"]["body_momentum"], 0.0)
+
+    def test_long_run_shows_recoil_is_not_a_settled_propulsion_stroke(self):
+        result = run(Model(cells=2048, duration=40.0))
+        samples = {round(item["time"]): item for item in result["trajectory"]}
+        self.assertLess(samples[20]["body_momentum"], 0.0)
+        self.assertGreater(samples[40]["body_momentum"], 0.0)
+
     def test_energy_residual_reduces_under_time_refinement(self):
         coarse = run(Model(dt=0.02))
         fine = run(Model(dt=0.01))

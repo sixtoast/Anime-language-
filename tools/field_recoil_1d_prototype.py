@@ -21,7 +21,7 @@ class Model:
     dt: float = 0.01
     duration: float = 20.0
     wave_speed: float = 1.0
-    mass_parameter: float = 0.0
+    mass_parameter: float = 0.1
     body_mass: float = 1.0
     coupling: float = 0.2
     coupling_width: float = 0.4
@@ -112,13 +112,23 @@ def run(m: Model = Model()) -> dict[str, Any]:
         }
 
     initial = diagnostics()
-    for _ in range(round(m.duration / m.dt)):
+    trajectory = [{"time": 0.0, "body_position": body_x, "body_momentum": body_p}]
+    steps = round(m.duration / m.dt)
+    sample_every = max(1, round(1.0 / m.dt))
+    for step in range(steps):
         pi += 0.5 * m.dt * field_acceleration(phi, body_x)
         body_p += 0.5 * m.dt * body_force(phi, body_x)
         phi += m.dt * pi
         body_x += m.dt * body_p / mass
         pi += 0.5 * m.dt * field_acceleration(phi, body_x)
         body_p += 0.5 * m.dt * body_force(phi, body_x)
+        if (step + 1) % sample_every == 0 or step + 1 == steps:
+            trajectory.append({
+                "time": (step + 1) * m.dt,
+                "body_position": body_x,
+                "body_momentum": body_p,
+                "body_force": body_force(phi, body_x),
+            })
 
     final = diagnostics()
     energy_residual = final["total_energy"] - initial["total_energy"]
@@ -128,6 +138,7 @@ def run(m: Model = Model()) -> dict[str, Any]:
         "units": "dimensionless; no conversion to SI or mana units",
         "initial": initial,
         "final": final,
+        "trajectory": trajectory,
         "changes": {
             "body_position": body_x,
             "body_momentum": body_p - initial["body_momentum"],
@@ -159,9 +170,24 @@ def convergence_suite() -> dict[str, Any]:
             "relative_energy_residual": result["changes"]["relative_energy_residual"],
             "body_position_change": result["changes"]["body_position"],
         })
+    long_model = Model(cells=2048, dx=0.05, dt=0.01, duration=40.0)
+    long_result = run(long_model)
+    samples = {round(item["time"]): item for item in long_result["trajectory"]}
+    long_run = {
+        "body_momentum_t10": samples[10]["body_momentum"],
+        "body_momentum_t20": samples[20]["body_momentum"],
+        "body_momentum_t40": samples[40]["body_momentum"],
+        "body_position_t10": samples[10]["body_position"],
+        "body_position_t20": samples[20]["body_position"],
+        "body_position_t40": samples[40]["body_position"],
+        "relative_energy_residual": long_result["changes"]["relative_energy_residual"],
+        "total_momentum_residual": long_result["changes"]["total_momentum_residual"],
+        "finding": "body momentum reverses sign during extended coupled evolution; short-run recoil is transient, not a settled propulsion stroke",
+    }
     return {
         "purpose": "spatial refinement with fixed CFL ratio and fixed dimensionless physical setup",
         "results": rows,
+        "long_run_diagnostic": long_run,
         "status": "diagnostic only; no mana parameters or SI conversion",
     }
 
