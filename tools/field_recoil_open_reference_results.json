@@ -1,0 +1,92 @@
+{
+  "purpose": "dimensionless spectral field/body recoil with explicit sponge absorber ledger",
+  "model": {
+    "cells": 1600,
+    "dx": 0.1,
+    "dt": 0.02,
+    "duration": 60.0,
+    "wave_speed": 1.0,
+    "mass_parameter": 0.1,
+    "body_mass": 1.0,
+    "coupling": 0.2,
+    "coupling_width": 0.4,
+    "packet_amplitude": 0.5,
+    "packet_width": 1.0,
+    "packet_offset": 7.0,
+    "direction": 1,
+    "profile": "gaussian",
+    "sponge_start": 30.0,
+    "sponge_width": 20.0,
+    "sponge_strength": 1.5
+  },
+  "units": "dimensionless; no SI or mana conversion",
+  "initial": {
+    "field_energy": 0.2237722986768215,
+    "interaction_energy": 6.239819603131702e-11,
+    "body_kinetic_energy": 0.0,
+    "total_energy": 0.2237722987392197,
+    "field_momentum": 0.22155673136318957,
+    "body_momentum": 0.0,
+    "total_momentum": 0.22155673136318957
+  },
+  "final": {
+    "field_energy": 0.08842664203137883,
+    "interaction_energy": -0.12842803117052634,
+    "body_kinetic_energy": 1.0621169599112434e-05,
+    "total_energy": -0.039990767969548396,
+    "field_momentum": 0.0007561605071312622,
+    "body_momentum": 0.004608941223125423,
+    "total_momentum": 0.005365101730256685
+  },
+  "absorber": {
+    "energy_received": 0.2637281823961202,
+    "momentum_received": 0.2161581982400781,
+    "role": "explicit numerical absorber ledger; not a physical mana sink"
+  },
+  "changes": {
+    "body_position": 0.35061927156387623,
+    "body_momentum": 0.004608941223125423,
+    "field_momentum": -0.2208005708560583,
+    "energy_ledger_residual": -3.4884312647864846e-05,
+    "momentum_ledger_residual": -3.3431392854804676e-05,
+    "relative_energy_ledger_residual": -0.0001558920064923604,
+    "edge_field_max": 5.86725157136699e-17,
+    "near_field_energy_at_end": 0.01572337008782699,
+    "far_field_energy_at_end": 0.07270327194355183
+  },
+  "trajectory_samples": [
+    {"time": 10.0, "body_position": 0.24274562938045352, "body_momentum": -0.0073606488165675185, "field_momentum": 0.22891737887921698},
+    {"time": 20.0, "body_position": 0.18491370555853986, "body_momentum": -0.0015960292164543162, "field_momentum": 0.223152757976618},
+    {"time": 30.0, "body_position": 0.19772885091434544, "body_momentum": 0.0035223840243514127, "field_momentum": 0.21804107847377693},
+    {"time": 40.0, "body_position": 0.24473956962351406, "body_momentum": 0.005454278319283023, "field_momentum": 0.20047268298540724},
+    {"time": 50.0, "body_position": 0.30030552324132626, "body_momentum": 0.005429493695430018, "field_momentum": 0.008494333939251919},
+    {"time": 60.0, "body_position": 0.35061927156387623, "body_momentum": 0.004608941223125423, "field_momentum": 0.0007561605071312622}
+  ],
+  "refinement": [
+    {"dx": 0.2, "dt": 0.04, "body_momentum": 0.004608942369588493, "energy_ledger_residual": -0.00013960747255736816, "momentum_ledger_residual": -0.00013378249941259357},
+    {"dx": 0.1, "dt": 0.02, "body_momentum": 0.004608941223125388, "energy_ledger_residual": -3.488431264758729e-05, "momentum_ledger_residual": -3.3431392854693653e-05},
+    {"dx": 0.05, "dt": 0.01, "body_momentum": 0.004608941155262708, "energy_ledger_residual": -8.721354890939281e-06, "momentum_ledger_residual": -8.358186769835685e-06}
+  ],
+  "absorber_placement_sensitivity": [
+    {"sponge_start": 25.0, "body_momentum": 0.005263001151735915, "body_displacement": 0.35159298202353734, "momentum_ledger_residual": -3.343189191848395e-05},
+    {"sponge_start": 30.0, "body_momentum": 0.004608941223125423, "body_displacement": 0.35061927156387623, "momentum_ledger_residual": -3.3431392854694676e-05},
+    {"sponge_start": 35.0, "body_momentum": 0.004563483238739379, "body_displacement": 0.35054380867418716, "momentum_ledger_residual": -3.3429772502618915e-05}
+  ],
+  "profile_sensitivity": [
+    {"profile": "gaussian", "body_momentum_at_end": 0.004608941223125423, "body_displacement": 0.35061927156387623, "absorber_momentum": 0.2161581982400781, "momentum_ledger_residual": -3.3431392854694676e-05},
+    {"profile": "derivative", "body_momentum_at_end": 0.0002888405802055056, "body_displacement": 0.03736664503396818, "absorber_momentum": 0.3323479330967251, "momentum_ledger_residual": -8.33475389727667e-05},
+    {"profile": "two_lobe", "body_momentum_at_end": -0.00031389526595683985, "body_displacement": -0.01563229739666181, "absorber_momentum": 0.6720729327189869, "momentum_ledger_residual": -0.00023743966594991228},
+    {"profile": "skew", "body_momentum_at_end": 0.004693409653033446, "body_displacement": 0.3610853609127174, "absorber_momentum": 0.25692335548065637, "momentum_ledger_residual": -4.364351648172837e-05},
+    {"profile": "chirp", "body_momentum_at_end": 0.0006029322037749523, "body_displacement": 0.05085526340096059, "absorber_momentum": 0.9976789463433465, "momentum_ledger_residual": -0.0006386807879580347}
+  ],
+  "late_time_samples": [
+    {"time": 20.0, "body_momentum": -0.0015960292164543162, "body_position": 0.18491370555853986, "absorber_momentum": -1.4183705448648655e-16},
+    {"time": 30.0, "body_momentum": 0.0035223840243514127, "body_position": 0.19772885091434544, "absorber_momentum": -6.7349318798772405e-06},
+    {"time": 40.0, "body_momentum": 0.005454278319283023, "body_position": 0.24473956962351406, "absorber_momentum": 0.015626528709824172},
+    {"time": 50.0, "body_momentum": 0.005429493695430018, "body_position": 0.30030552324132626, "absorber_momentum": 0.20759968330029238},
+    {"time": 60.0, "body_momentum": 0.004608941223125423, "body_position": 0.35061927156387623, "absorber_momentum": 0.2161581982400781},
+    {"time": 70.0, "body_momentum": 0.00435415640289365, "body_position": 0.39241600935898857, "absorber_momentum": 0.21690920924583204},
+    {"time": 80.0, "body_momentum": 0.0009443264374762072, "body_position": 0.42904637796779704, "absorber_momentum": 0.21762418591735963}
+  ],
+  "execution": {"unit_tests": 7, "status": "passed", "scope": "Python research prototype only"}
+}
