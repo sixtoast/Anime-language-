@@ -8,7 +8,7 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
-- [WP-B — Mana Ontology and Foundational-Role Model Comparison](wp-b-mana-ontology-model-comparison.md) — compares independent-field, foundational-interaction, deeper-substrate, spacetime-coupled and consciousness/information interpretations; recommends a layered field-and-interaction hypothesis without changing canon.
+- [WP-B0 — Historical Mana Source Recovery and Evidence Ledger](wp-b0-mana-source-recovery-ledger.md) — records the current field ontology, Phase 4/H-series evidence, mathematical-model limits and historical sources not recovered. B0 is complete for indexed repository evidence; historical recovery remains partial. No canon changes.\n- [WP-B — Mana Ontology and Foundational-Role Model Comparison](wp-b-mana-ontology-model-comparison.md) — compares independent-field, foundational-interaction, deeper-substrate, spacetime-coupled and consciousness/information interpretations; recommends a layered field-and-interaction hypothesis without changing canon.
 
 - [Foundational Ontology and Mana Research Programme](foundational-ontology-and-mana-research-programme.md) — owner-confirmed direction and staged research plan for the world's underlying ontology, mana's deeper role, Witness, Logos, extraordinary phenomena and cross-system compatibility. Research direction only; no canon changes.
 - [Stage 0 — Foundational Source Recovery and Baseline](foundational-source-recovery-and-baseline-stage-0.md) — preliminary source-grounded inventory of current mana, information/sensing, Witness, Logos, physical-mechanism and spacetime claims; records source gaps and the WP-B entry conditions. No canon changes.
