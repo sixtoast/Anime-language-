@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B2.1 — Detailed Equilibrium Modes, Response, Symmetry Breaking and Localised Structures](wp-b2-1-equilibrium-modes-response-and-localised-structures.md) — derives candidate mode spectra, static response lengths, symmetry-breaking and matter-source effects, stress-energy bookkeeping and localisation limits. No equilibrium or mana microphysics selected; no canon changes.
+
 - [WP-B2 — Mana Equilibrium, Vacuum Structure and Stability Model Comparison](wp-b2-mana-equilibrium-vacuum-stability.md) — compares unique, continuously degenerate and discrete multi-minimum backgrounds with conditional equations and stability predictions. No actual mana vacuum selected; no canon changes.
 - [WP-B1 — Source-Constrained Mana Field Baseline](wp-b1-source-constrained-mana-field-baseline.md) — formalises only the field statements already in Magic System v3.0 and marks all missing mathematical structures as placeholders or unknowns. The baseline is complete; the physical field model is not. No canon changes.
 - [WP-B0 — Historical Mana Source Recovery and Evidence Ledger](wp-b0-mana-source-recovery-ledger.md) — records the current field ontology, Phase 4/H-series evidence, mathematical-model limits and historical sources not recovered. B0 is complete for indexed repository evidence; historical recovery remains partial. No canon changes.
