@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.4 — Mana Interaction Architecture: Direct Coupling, Mediation and Control](wp-b4-4-mana-interaction-architecture.md) — compares direct local coupling, propagating field mediation and response-modifying control as complementary roles; recommends a bounded hybrid architecture for further research. Includes a general action framework, six-family application, conservation/causality constraints and compatibility checks. No field model or canon selected.
+
 - [WP-B4.3 — Mana Interaction-Family Evidence Inventory](wp-b4-3-mana-interaction-family-evidence-inventory.md) — inventories the six canonical candidate pathways, reconciles them with provisional H-series domain glosses, and distinguishes named categories from actual physical laws. No new interaction families or coupling laws selected; no canon changes.
 
 - [WP-B4.2 — Owner Direction and Plain-Language Mana Architecture](wp-b4-2-owner-direction-and-plain-language-mana-architecture.md) — records the owner's endorsement of mana having a deeper role in physical interactions; explains the idea in plain language, separates existence/role/control/effect, defines the bounded-interaction research burden and sets the next work programme. Detailed mechanism remains open; no canon changes.
