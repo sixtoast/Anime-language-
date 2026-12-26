@@ -9,3 +9,4 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 ## Foundational magic-system research
 
 - [Foundational Ontology and Mana Research Programme](foundational-ontology-and-mana-research-programme.md) — owner-confirmed direction and staged research plan for the world's underlying ontology, mana's deeper role, Witness, Logos, extraordinary phenomena and cross-system compatibility. Research direction only; no canon changes.
+- [Stage 0 — Foundational Source Recovery and Baseline](foundational-source-recovery-and-baseline-stage-0.md) — preliminary source-grounded inventory of current mana, information/sensing, Witness, Logos, physical-mechanism and spacetime claims; records source gaps and the WP-B entry conditions. No canon changes.
