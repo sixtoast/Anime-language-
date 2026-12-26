@@ -453,7 +453,7 @@ This is the next logical step after individual casting competence: reliable perf
 
 These sources support the learning and control methodology only:
 
-- John W. Krakauer et al., “Motor Learning”, *Comprehensive Physiology* (2019), DOI: https://doi.org/10.1002/cphy.c170043 — reviews motor learning, adaptation, sequence learning, calibration and the limits of simple laboratory proxies for expertise.
+- John W. Krakauer et al., “Motor Learning”, *Comprehensive Physiology* (2019), DOI: https://doi.org/10.1002/j.2040-4603.2019.tb00069.x — reviews motor learning, adaptation, sequence learning, calibration and the limits of simple laboratory proxies for expertise.
 - “The multiple effects of practice: skill, habit and reduced cognitive load”, *Current Opinion in Behavioral Sciences* (2018), DOI: https://doi.org/10.1016/j.cobeha.2018.01.015 — distinguishes skill, habit and reduced cognitive load as related but separable effects of practice.
 - Gabriele Wulf, Charles Shea and Rebecca Lewthwaite, “Motor skill learning and performance: a review of influential factors”, *Medical Education* (2010), DOI: https://doi.org/10.1111/j.1365-2923.2009.03421.x — reviews observation, attentional focus, feedback and self-controlled practice.
 - Steven van Andel et al., “Implications of Optimal Feedback Control Theory for Sport Coaching and Motor Learning: A Systematic Review”, *Motor Control* (2022), DOI: https://doi.org/10.1123/mc.2021-0041 — examines feedback-control concepts in skill learning and notes generalisation limitations.
