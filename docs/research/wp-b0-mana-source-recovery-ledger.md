@@ -19,7 +19,7 @@ The original-source archive is predominantly an Arcane-language development arch
 |---|---|---|
 | `docs/canon/magic-system-v3.0.md` | CANON | Full current ontology and constraints. Repository provenance says user-supplied canonical specification; not an independent historical physics paper. |
 | `docs/research/foundational-ontology-and-mana-research-programme.md` | OWNER-DIRECTED | Confirms the desired deeper investigation but deliberately does not preselect mana's role. |
-| `sources/extracted/phase4-docx-body-transcription.md` | HISTORICAL PRIMARY DOCUMENT BODY | 23,111-character transcription of the Phase 4 DOCX body, paragraphs and tables in source order. Source-byte SHA-256: `c8204667c204227ba474fd0b5245fd66f1ba081565671f5a28cf65efb513eaea`. Phase 4 is a language consolidation document, not a complete physical theory. |
+| `sources/extracted/phase4-docx-body-transcription.md` | DERIVED DOCX BODY EXTRACTION — source-byte identity recorded; complete fidelity not independently verified | 23,111-character extraction of the Phase 4 DOCX body paragraphs and tables in source order. The recorded SHA-256 `c8204667c204227ba474fd0b5245fd66f1ba081565671f5a28cf65efb513eaea` identifies the source DOCX bytes, not the extracted text. The complete extraction has not been independently reviewed against every original paragraph and table; layout, images, text boxes, comments and tracked-change intent are not reconstructed. Phase 4 is a language consolidation document, not a complete physical theory. |
 | `docs/research/phase8bz-h-series-coupling-composition-evidence.md` | HISTORICAL GLOSS CONCORDANCE / PROVISIONAL | Records H-series glosses; signatures and physical mappings remain unresolved. |
 | `docs/research/phase8ea-minimal-mana-field-action-and-matter-coupling-benchmark.md` | PROVISIONAL MODEL | Multiplet action and local phenomenological matter coupling. Not canon or recovered mana microphysics. |
 | `docs/research/phase8dz-mana-propulsion-and-momentum-exchange-architecture.md`, Phases 8EB–8EF | PROVISIONAL MODEL / NUMERICAL DIAGNOSTICS | Recoil architecture and toy-model conservation diagnostics. Not evidence that the equations describe actual mana. |
@@ -31,7 +31,7 @@ The original-source archive is predominantly an Arcane-language development arch
 - `PHASE_1_README.txt` describes an Arcane-language audit reconciling v3.0-L syntax with Magic System v3.0 spell structure; it is not a mana-field derivation.
 - `PHASE_2_README.txt` in `sources/originals/` is zero bytes.
 - `PHASE_5_README.txt` describes the vernacular register and language tests.
-- Phase 4's original DOCX and body transcription are available, but its subject is language architecture and Construction/coupling vocabulary.
+- Phase 4's original DOCX and a derived body extraction are available. The extraction's source-byte identity is recorded, but complete fidelity against every original paragraph and table has not been independently verified. Its subject is language architecture and Construction/coupling vocabulary.
 - The Phase 4 PDF and finalisation PDF are related artefacts; their presence does not establish a mana-physics source.
 - The mega-pack index is a search aid. Its excerpts must not be mistaken for full source documents.
 - The conversation-recovery folder contains procedural guidance, not a complete transcript archive.
@@ -73,6 +73,10 @@ Phase 8BZ records the historical H-series glosses:
 The same evidence record says argument signatures are unresolved and physical mappings provisional. The single `he ha` hand-flame co-occurrence does not establish participant order, transfer direction, a general signature or a physical law. BRAN expansion and participant grammar remain unrecovered.
 
 **Conclusion:** H-series forms show that coupling domains were named in the language. They do not prove that the physical interaction ontology has been fully specified.
+
+### Phase 4 extraction provenance correction
+
+The transcription is a derived DOCX extraction, not a separately authored primary document. Its recorded SHA-256 identifies the original DOCX bytes, not the extracted text. Later recovery audits (Phases 8AQ, 8CM and 8BU) distinguish verified binary identity from unverified complete transcription fidelity. Use the extracted text as a useful documentary representation, but do not claim that every paragraph/table, layout element, image, text box, comment or tracked change has been independently reconciled.
 
 ## 5. Mathematical research is not source evidence
 

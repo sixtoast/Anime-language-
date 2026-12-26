@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.0 — Mana Ontology and Source-Recovery Investigation](wp-b4-0-mana-ontology-and-source-recovery-investigation.md) — re-audits the indexed historical archive, maps source evidence to G1–G8, corrects the Phase 4 extraction provenance label, and records the remaining owner decisions. Confirms the current field-level canon but selects no deeper ontology or physical model.
+
 - [WP-B3.5 — Unified Field Dynamics and Model-Selection Gate](wp-b3-5-unified-field-dynamics-and-model-selection-gate.md) — synthesises the B3 propagation, dispersion, energy and momentum work; defines stability/hyperbolicity/causality gates, candidate A/B/C compatibility, a minimum benchmark contract and simulation-readiness criteria. No mana model or canon selected.
 
 - [WP-B3.4 — Momentum Transport, Stress and Field–Matter Impulse Exchange](wp-b3-4-momentum-transport-stress-and-field-matter-impulse-exchange.md) — derives canonical momentum density, stress/momentum flux, anisotropic transport, field–matter exchange, interface recoil and the complete propulsion impulse ledger. No mana stress or force law selected; no canon changes.
