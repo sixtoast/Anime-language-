@@ -8,7 +8,11 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
-- [WP-B3.2 — Advanced Dispersion, Kinetic Mixing and Internal Mode Structure](wp-b3-2-advanced-dispersion-kinetic-mixing-and-internal-mode-structure.md) — derives multi-component dispersion matrices, kinetic mixing, anisotropic characteristic speeds, internal polarisation criteria, effective frequency dependence and conditional mode conversion. No mana mode structure selected; no canon changes.\n\n- [WP-B3.1 — Mana Propagation, Causal Fronts and Linear Wave Transport](wp-b3-1-mana-propagation-causal-fronts-and-linear-wave-transport.md) — derives conditional linear dispersion, distinguishes phase/group/front velocities, and connects propagation to energy/momentum flux, media, interfaces and information carriage. No mana propagation law selected; no canon changes.
+- [WP-B3.3 — Energy Transport, Flux and Field–Matter Exchange](wp-b3-3-energy-transport-flux-and-field-matter-exchange.md) — derives Noether energy density and flux, conditional group/energy-velocity equivalence, anisotropic transport, dispersive/lossy media, reciprocal matter power and propulsion energy accounting. No mana energy law selected; no canon changes.
+
+- [WP-B3.2 — Advanced Dispersion, Kinetic Mixing and Internal Mode Structure](wp-b3-2-advanced-dispersion-kinetic-mixing-and-internal-mode-structure.md) — derives multi-component dispersion matrices, kinetic mixing, anisotropic characteristic speeds, internal polarisation criteria, effective frequency dependence and conditional mode conversion. No mana mode structure selected; no canon changes.
+
+- [WP-B3.1 — Mana Propagation, Causal Fronts and Linear Wave Transport](wp-b3-1-mana-propagation-causal-fronts-and-linear-wave-transport.md) — derives conditional linear dispersion, distinguishes phase/group/front velocities, and connects propagation to energy/momentum flux, media, interfaces and information carriage. No mana propagation law selected; no canon changes.
 
 - [WP-B2.1 — Detailed Equilibrium Modes, Response, Symmetry Breaking and Localised Structures](wp-b2-1-equilibrium-modes-response-and-localised-structures.md) — derives candidate mode spectra, static response lengths, symmetry-breaking and matter-source effects, stress-energy bookkeeping and localisation limits. No equilibrium or mana microphysics selected; no canon changes.
 
