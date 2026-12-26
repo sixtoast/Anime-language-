@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.1 — Owner-Facing Mana Ontology Decision Brief](wp-b4-1-owner-facing-mana-ontology-decision-brief.md) — explains the independent-field, foundational-interaction, deeper-substrate, spacetime-active and consciousness/information interpretations in plain language, with worldbuilding and technical consequences. Recommends Model B as a research hypothesis while preserving the existing field canon; no owner approval or model selection yet.
+
 - [WP-B4.0 — Mana Ontology and Source-Recovery Investigation](wp-b4-0-mana-ontology-and-source-recovery-investigation.md) — re-audits the indexed historical archive, maps source evidence to G1–G8, corrects the Phase 4 extraction provenance label, and records the remaining owner decisions. Confirms the current field-level canon but selects no deeper ontology or physical model.
 
 - [WP-B3.5 — Unified Field Dynamics and Model-Selection Gate](wp-b3-5-unified-field-dynamics-and-model-selection-gate.md) — synthesises the B3 propagation, dispersion, energy and momentum work; defines stability/hyperbolicity/causality gates, candidate A/B/C compatibility, a minimum benchmark contract and simulation-readiness criteria. No mana model or canon selected.
