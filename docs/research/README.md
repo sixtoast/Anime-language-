@@ -8,6 +8,7 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.6 — Analytical Prototypes for Mana–Matter Interaction](wp-b4-6-analytical-mana-matter-interaction-prototypes.md) — derives symbolic mechanical momentum exchange, causal informational sensing and state-dependent susceptibility. Establishes conservation, causality, bandwidth, stability and energy-source gates; selects no mana model or coupling and makes no canon changes.
 - [WP-B4.5 — Generic Mana Coupling Operators, Susceptibility and Exchange](wp-b4-5-generic-mana-coupling-operators-susceptibility-and-exchange.md) — develops the operator-indexed interaction framework, reciprocal field/target equations, causal susceptibility kernels, nonlinear response, and energy/momentum exchange requirements. Defines analytical prototype gates; no mana operator, coefficient, field model or canon selected.
 
 - [WP-B4.4 — Mana Interaction Architecture: Direct Coupling, Mediation and Control](wp-b4-4-mana-interaction-architecture.md) — compares direct local coupling, propagating field mediation and response-modifying control as complementary roles; recommends a bounded hybrid architecture for further research. Includes a general action framework, six-family application, conservation/causality constraints and compatibility checks. No field model or canon selected.
