@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B3.5 — Unified Field Dynamics and Model-Selection Gate](wp-b3-5-unified-field-dynamics-and-model-selection-gate.md) — synthesises the B3 propagation, dispersion, energy and momentum work; defines stability/hyperbolicity/causality gates, candidate A/B/C compatibility, a minimum benchmark contract and simulation-readiness criteria. No mana model or canon selected.
+
 - [WP-B3.4 — Momentum Transport, Stress and Field–Matter Impulse Exchange](wp-b3-4-momentum-transport-stress-and-field-matter-impulse-exchange.md) — derives canonical momentum density, stress/momentum flux, anisotropic transport, field–matter exchange, interface recoil and the complete propulsion impulse ledger. No mana stress or force law selected; no canon changes.
 
 - [WP-B3.3 — Energy Transport, Flux and Field–Matter Exchange](wp-b3-3-energy-transport-flux-and-field-matter-exchange.md) — derives Noether energy density and flux, conditional group/energy-velocity equivalence, anisotropic transport, dispersive/lossy media, reciprocal matter power and propulsion energy accounting. No mana energy law selected; no canon changes.
