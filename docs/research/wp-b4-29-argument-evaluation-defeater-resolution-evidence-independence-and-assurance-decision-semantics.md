@@ -71,7 +71,7 @@ The model does not infer evidence state from a filename, report count, author co
 - Otherwise it is UNKNOWN.
 - An invalid threshold is UNKNOWN, never an implicit pass.
 
-The AT_LEAST operator counts evidence with the same explicit `independenceGroup` once. If no group is supplied, the evidence record is treated as its own group for the limited purpose of this calculation. This is a declared independence model, not a statistical proof that sources are independent.
+The AT_LEAST operator counts evidence with the same explicit `independenceGroup` once in the actual threshold calculation, not merely in the displayed support count. If no group is supplied, the evidence record is treated as its own group for the limited purpose of this calculation. This is a declared independence model, not a statistical proof that sources are independent.
 
 ## 5. Defeaters and challenge resolution
 
@@ -83,7 +83,7 @@ A defeater is not simply negative evidence. It is an explicit challenge to an in
 | resolved_in_favour | Challenge reviewed and resolved without defeating the argument | Requires resolution evidence |
 | upheld | Challenge is sustained | Argument becomes REFUTED |
 
-An open defeater prevents a required claim from being accepted, even if its premises otherwise support the argument. An upheld defeater defeats the argument. A resolved-in-favour defeater must point to resolution evidence; a status change alone is insufficient.
+An open defeater challenges that argument. At claim level, an ANY claim may still be supported by a separate, unchallenged argument; an ALL claim remains challenged if any required argument is challenged. An open defeater therefore prevents acceptance only when it affects a required argument path. An upheld defeater defeats the argument. A resolved-in-favour defeater must point to resolution evidence; a status change alone is insufficient.
 
 The model does not decide whether the resolution evidence is substantively adequate. That remains a review obligation and is a known limitation.
 

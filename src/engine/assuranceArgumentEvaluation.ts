@@ -79,15 +79,25 @@ export function evaluateAssuranceArguments(premises:Premise[],arguments_:Argumen
   const groups=supportedEvidence.map(p=>p.independenceGroup??"evidence:"+p.id);
   const independentSupportCount=unique(groups).length;
   const duplicateGroups=groups.filter((g,i)=>groups.indexOf(g)!==i);
+  const countedGroups=new Set<string>();
+  const independentStates=present.map((p,i)=>{
+   if(p.kind!=="evidence"||states[i]!=="SUPPORTED")return states[i];
+   const group=p.independenceGroup??"evidence:"+p.id;
+   if(countedGroups.has(group))return "UNKNOWN" as TruthState;
+   countedGroups.add(group);return states[i];
+  });
   const reasons:string[]=[];
   if(duplicateGroups.length)reasons.push("Some supporting evidence shares an independence group; it is counted once.");
   if(present.some(p=>p.kind==="evidence"&&premiseState(p)==="UNKNOWN"))reasons.push("At least one evidence premise is stale, unreviewed, neutral or otherwise inapplicable.");
-  if(a.conditionalOn?.length) {
-   const unresolved=a.conditionalOn.filter(id=>{const p=premiseMap.get(id);return !p||premiseState(p)!=="SUPPORTED";});
-   if(unresolved.length)reasons.push("Unresolved conditions: "+unresolved.join(", "));
-  }
-  let state=aggregate(states,a.operator,a.threshold??1);
-  if(a.conditionalOn?.length&&reasons.some(r=>r.startsWith("Unresolved conditions"))&&state==="SUPPORTED")state="CONDITIONAL";
+  const conditionStates=(a.conditionalOn??[]).map(id=>({id,p:premiseMap.get(id)}));
+  const missingConditions=conditionStates.filter(x=>!x.p).map(x=>x.id);
+  const refutedConditions=conditionStates.filter(x=>x.p&&premiseState(x.p)==="REFUTED").map(x=>x.id);
+  const unresolved=conditionStates.filter(x=>!x.p||premiseState(x.p)!=="SUPPORTED").map(x=>x.id);
+  if(unresolved.length)reasons.push("Unresolved conditions: "+unresolved.join(", "));
+  let state=aggregate(independentStates,a.operator,a.threshold??1);
+  if(missingConditions.length){state="UNKNOWN";reasons.push("Missing condition records: "+missingConditions.join(", "));}
+  else if(refutedConditions.length){state="REFUTED";reasons.push("Refuted conditions: "+refutedConditions.join(", "));}
+  else if(unresolved.length&&state==="SUPPORTED")state="CONDITIONAL";
   const ds=(a.defeaterIds??[]).map(id=>defeaterMap.get(id));
   const missingDefeaters=(a.defeaterIds??[]).filter(id=>!defeaterMap.has(id));
   if(missingDefeaters.length){state="UNKNOWN";reasons.push("Missing defeater records: "+missingDefeaters.join(", "));}
@@ -105,7 +115,8 @@ export function evaluateAssuranceArguments(premises:Premise[],arguments_:Argumen
   else {
    const states=args.map(a=>a.state==="CHALLENGED"?"UNKNOWN":a.state as TruthState);
    state=aggregate(states,c.aggregation,1);
-   if(args.some(a=>a.state==="CHALLENGED")){state="CHALLENGED";reasons.push("At least one contributing argument has an unresolved defeater.");}
+   const challenged=args.some(a=>a.state==="CHALLENGED");
+   if(challenged&&(c.aggregation==="ALL"||state!=="SUPPORTED")){state="CHALLENGED";reasons.push("A required contributing argument has an unresolved defeater.");}
    for(const a of args)reasons.push(...a.reasons);
   }
   const supportCount=missing.length?0:args.reduce((n,a)=>n+a.independentSupportCount,0);

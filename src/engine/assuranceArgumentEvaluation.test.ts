@@ -30,4 +30,7 @@ it("[ARG-021] required conditional claim yields conditional decision",()=>expect
 it("[ARG-022] challenged required claim cannot be accepted",()=>expect(run([e("E1")],[a({defeaterIds:["D"]})],[c()],[{id:"D",disposition:"open"}]).state).toBe("CHALLENGED"));
 it("[ARG-023] required unknown claim remains not established",()=>expect(run([{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({premiseIds:["P"]})]).state).toBe("NOT_ESTABLISHED"));
 it("[ARG-024] argument with no premises remains UNKNOWN",()=>expect(run([],[a({premiseIds:[]})]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-025] AT_LEAST counts shared evidence groups only once",()=>expect(run([e("E1","SAME"),e("E2","SAME"),e("E3","S3")],[a({premiseIds:["E1","E2","E3"],operator:"AT_LEAST",threshold:2})]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-026] refuted conditional assumption defeats the argument",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"REFUTED"}],[a({premiseIds:["E1"],conditionalOn:["P"]})]).state).toBe("REJECTED"));
+it("[ARG-027] a supported alternative argument resolves claim-level ANY despite another challenged alternative",()=>{const args=[a({id:"A1",premiseIds:["E1"]}),a({id:"A2",premiseIds:["E2"],defeaterIds:["D1"]})];expect(run([e("E1"),e("E2")],args,[c({argumentIds:["A1","A2"],aggregation:"ANY"})],[{id:"D1",disposition:"open"}]).state).toBe("ACCEPTABLE_WITHIN_SCOPE");});
 });
