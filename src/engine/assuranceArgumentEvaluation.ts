@@ -116,7 +116,7 @@ export function evaluateAssuranceArguments(premises:Premise[],arguments_:Argumen
    const states=args.map(a=>a.state==="CHALLENGED"?"UNKNOWN":a.state as TruthState);
    state=aggregate(states,c.aggregation,1);
    const challenged=args.some(a=>a.state==="CHALLENGED");
-   if(challenged&&(c.aggregation==="ALL"||state!=="SUPPORTED")){state="CHALLENGED";reasons.push("A required contributing argument has an unresolved defeater.");}
+   if(state!=="REFUTED"&&challenged&&(c.aggregation==="ALL"||state!=="SUPPORTED")){state="CHALLENGED";reasons.push("A required contributing argument has an unresolved defeater.");}
    for(const a of args)reasons.push(...a.reasons);
   }
   const supportCount=missing.length?0:args.reduce((n,a)=>n+a.independentSupportCount,0);
