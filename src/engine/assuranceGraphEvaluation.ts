@@ -135,17 +135,24 @@ function cyclesFor(claims:Claim[], args:Argument[], premises:Premise[]):string[]
     }
     edges.set(c.id,unique(deps));
   }
-  const colour=new Map<string,number>(), stack:string[]=[], found:string[][]=[];
-  const visit=(id:string)=>{
-    colour.set(id,1); stack.push(id);
-    for(const next of edges.get(id)??[]) {
-      if(colour.get(next)===1) {
-        const i=stack.indexOf(next); found.push([...stack.slice(i),next]);
-      } else if(!colour.has(next)) visit(next);
+  // Iterative three-colour DFS: graph depth cannot consume the JavaScript call stack.
+  const colour=new Map<string,number>(), found:string[][]=[];
+  for(const root of claimIds) {
+    if(colour.has(root)) continue;
+    const path=[root], frames=[{id:root,index:0}]; colour.set(root,1);
+    while(frames.length) {
+      const frame=frames[frames.length-1], nexts=edges.get(frame.id)??[];
+      if(frame.index>=nexts.length) {
+        frames.pop(); path.pop(); colour.set(frame.id,2); continue;
+      }
+      const next=nexts[frame.index++], mark=colour.get(next)??0;
+      if(mark===1) {
+        const i=path.indexOf(next); found.push([...path.slice(i),next]);
+      } else if(mark===0) {
+        colour.set(next,1); path.push(next); frames.push({id:next,index:0});
+      }
     }
-    stack.pop(); colour.set(id,2);
-  };
-  for(const id of claimIds) if(!colour.has(id)) visit(id);
+  }
   return found;
 }
 export function evaluateAssuranceGraph(
@@ -171,9 +178,11 @@ export function evaluateAssuranceGraph(
   }
   const cycleNodes=new Set(cycles.flat());
   const claimStatus=new Map<string,"VISITING"|"DONE">();
-  const evaluateClaim=(id:string):Evaluation=>{
+  const MAX_RECURSIVE_EVALUATION_DEPTH=128;
+  const evaluateClaim=(id:string,depth=0):Evaluation=>{
     const cached=claimEvaluations[id]; if(cached) return cached;
     const claim=cMap.get(id);
+    if(depth>MAX_RECURSIVE_EVALUATION_DEPTH) return {id,state:"UNKNOWN",reasons:["Maximum recursive evaluation depth exceeded; evaluation stopped safely."],independentSupportCount:0};
     if(!claim) return {id,state:"UNKNOWN",reasons:["Referenced subordinate claim is missing."],independentSupportCount:0};
     if(cycleNodes.has(id)) {
       const path=cycles.find(x=>x.includes(id))??[id,id];
@@ -181,7 +190,7 @@ export function evaluateAssuranceGraph(
     }
     if(claimStatus.get(id)==="VISITING") return {id,state:"UNKNOWN",reasons:["Recursive evaluation guard detected a cycle."],independentSupportCount:0};
     claimStatus.set(id,"VISITING");
-    const args=claim.argumentIds.map(aid=>evaluateArgument(aid));
+    const args=claim.argumentIds.map(aid=>evaluateArgument(aid,depth+1));
     let state:EvaluationState="UNKNOWN"; const reasons:string[]=[];
     if(!args.length) reasons.push("Claim has no supporting arguments.");
     else {
@@ -197,7 +206,7 @@ export function evaluateAssuranceGraph(
     const support=unique(args.flatMap(x=>x.reasons.filter(r=>r.startsWith("support-group:")))).length;
     return claimEvaluations[id]={id,state,reasons:unique(reasons),independentSupportCount:support};
   };
-  const evaluateArgument=(id:string):Evaluation=>{
+  const evaluateArgument=(id:string,depth=0):Evaluation=>{
     const cached=argumentEvaluations[id]; if(cached) return cached;
     const a=aMap.get(id);
     if(!a) return {id,state:"UNKNOWN",reasons:["Argument record is missing."],independentSupportCount:0};
@@ -209,7 +218,7 @@ export function evaluateAssuranceGraph(
       if(p.kind==="claim") {
         if(!p.claimId) {s="UNKNOWN";reasons.push("Claim premise "+p.id+" has no claimId.");}
         else {
-          const child=evaluateClaim(p.claimId); s=child.state==="CHALLENGED"?"UNKNOWN":child.state;
+          const child=evaluateClaim(p.claimId,depth+1); s=child.state==="CHALLENGED"?"UNKNOWN":child.state;
           reasons.push("Subclaim "+p.claimId+" evaluated "+child.state+".");
         }
       } else s=evidenceState(p);
@@ -226,7 +235,7 @@ export function evaluateAssuranceGraph(
     for(const condId of a.conditionalOn??[]) {
       const p=pMap.get(condId);
       if(!p) {state="UNKNOWN";reasons.push("Missing condition "+condId+".");continue;}
-      const s=p.kind==="claim"&&p.claimId?evaluateClaim(p.claimId).state:evidenceState(p);
+      const s=p.kind==="claim"&&p.claimId?evaluateClaim(p.claimId,depth+1).state:evidenceState(p);
       if(s==="REFUTED") {state="REFUTED";reasons.push("Condition "+condId+" is refuted.");}
       else if(s!=="SUPPORTED"&&state==="SUPPORTED") {state="CONDITIONAL";reasons.push("Condition "+condId+" is unresolved.");}
     }
