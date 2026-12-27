@@ -1,0 +1,478 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anime-language.example/schemas/spell-assurance-record-v1.schema.json",
+  "title": "Spell Assurance Record Schema v1",
+  "description": "Technology-neutral assurance record schema; structural validity does not establish truth, physical feasibility, safety or qualification.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/configuration"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    },
+    {
+      "$ref": "#/$defs/claim"
+    },
+    {
+      "$ref": "#/$defs/execution"
+    },
+    {
+      "$ref": "#/$defs/relation"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "base": {
+      "type": "object",
+      "required": [
+        "recordType",
+        "recordId",
+        "revisionId",
+        "createdAt",
+        "createdBy"
+      ],
+      "properties": {
+        "recordType": {
+          "type": "string"
+        },
+        "recordId": {
+          "$ref": "#/$defs/id"
+        },
+        "revisionId": {
+          "$ref": "#/$defs/id"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "createdBy": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string"
+        },
+        "sourceLocation": {
+          "type": "string"
+        }
+      }
+    },
+    "artifact": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "artifact"
+            },
+            "artifactKind": {
+              "enum": [
+                "spell",
+                "module",
+                "contract",
+                "interface",
+                "physicalModel",
+                "requirement",
+                "hazard",
+                "procedure",
+                "policy",
+                "other"
+              ]
+            },
+            "lifecycleState": {
+              "enum": [
+                "draft",
+                "active",
+                "withdrawn",
+                "superseded"
+              ]
+            },
+            "owner": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "artifactKind",
+            "lifecycleState",
+            "owner"
+          ]
+        }
+      ]
+    },
+    "configuration": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "configuration"
+            },
+            "rootArtifactRevision": {
+              "$ref": "#/$defs/id"
+            },
+            "dependencyLockId": {
+              "$ref": "#/$defs/id"
+            },
+            "physicalModelRevision": {
+              "$ref": "#/$defs/id"
+            },
+            "calibrationSetId": {
+              "$ref": "#/$defs/id"
+            },
+            "envelopeRevisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "authorityPolicyRevision": {
+              "$ref": "#/$defs/id"
+            },
+            "targetScopeId": {
+              "$ref": "#/$defs/id"
+            },
+            "manifestRevisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "qualificationState": {
+              "enum": [
+                "unqualified",
+                "underReview",
+                "qualified",
+                "suspended",
+                "expired",
+                "withdrawn"
+              ]
+            },
+            "configurationDigest": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "rootArtifactRevision",
+            "dependencyLockId",
+            "physicalModelRevision",
+            "calibrationSetId",
+            "envelopeRevisionId",
+            "authorityPolicyRevision",
+            "targetScopeId",
+            "manifestRevisionId",
+            "qualificationState"
+          ]
+        }
+      ]
+    },
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "evidence"
+            },
+            "evidenceKind": {
+              "enum": [
+                "proof",
+                "analysis",
+                "model",
+                "simulation",
+                "test",
+                "measurement",
+                "observation",
+                "review",
+                "operationalRecord"
+              ]
+            },
+            "subjectScope": {
+              "$ref": "#/$defs/id"
+            },
+            "producerAgent": {
+              "$ref": "#/$defs/id"
+            },
+            "generationActivityId": {
+              "$ref": "#/$defs/id"
+            },
+            "methodRevisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "sourceInputs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 1
+            },
+            "configurationId": {
+              "$ref": "#/$defs/id"
+            },
+            "executionId": {
+              "$ref": "#/$defs/id"
+            },
+            "environmentScope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uncertaintyState": {
+              "enum": [
+                "knownWithinStatedLimits",
+                "bounded",
+                "unquantified",
+                "unknown",
+                "contradicted"
+              ]
+            },
+            "freshnessState": {
+              "enum": [
+                "current",
+                "reviewDue",
+                "stale",
+                "invalid",
+                "unknown"
+              ]
+            },
+            "reviewState": {
+              "enum": [
+                "unreviewed",
+                "reviewed",
+                "accepted",
+                "challenged",
+                "invalidated"
+              ]
+            },
+            "limitations": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "provenanceRecordId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "evidenceKind",
+            "subjectScope",
+            "producerAgent",
+            "generationActivityId",
+            "methodRevisionId",
+            "sourceInputs",
+            "environmentScope",
+            "uncertaintyState",
+            "freshnessState",
+            "reviewState",
+            "limitations",
+            "provenanceRecordId"
+          ]
+        }
+      ]
+    },
+    "claim": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "claim"
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claimKind": {
+              "enum": [
+                "topLevel",
+                "subclaim",
+                "assumption",
+                "context"
+              ]
+            },
+            "scope": {
+              "$ref": "#/$defs/id"
+            },
+            "status": {
+              "enum": [
+                "SUPPORTED",
+                "CONDITIONAL",
+                "UNKNOWN",
+                "CHALLENGED",
+                "SUSPENDED",
+                "REJECTED",
+                "SUPERSEDED"
+              ]
+            },
+            "reviewState": {
+              "enum": [
+                "unreviewed",
+                "inReview",
+                "accepted",
+                "rejected",
+                "reopened"
+              ]
+            },
+            "owner": {
+              "$ref": "#/$defs/id"
+            },
+            "requiredForDecision": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "statement",
+            "claimKind",
+            "scope",
+            "status",
+            "reviewState",
+            "owner",
+            "requiredForDecision"
+          ]
+        }
+      ]
+    },
+    "execution": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "execution"
+            },
+            "configurationId": {
+              "$ref": "#/$defs/id"
+            },
+            "requestId": {
+              "$ref": "#/$defs/id"
+            },
+            "environmentSnapshotId": {
+              "$ref": "#/$defs/id"
+            },
+            "targetScopeId": {
+              "$ref": "#/$defs/id"
+            },
+            "authorityGrantIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "lifecycleState": {
+              "enum": [
+                "planned",
+                "preflight",
+                "authorised",
+                "active",
+                "interrupted",
+                "completed",
+                "failed",
+                "unknown"
+              ]
+            },
+            "terminationReason": {
+              "type": "string"
+            },
+            "residualAssessmentId": {
+              "$ref": "#/$defs/id"
+            },
+            "postOperationAssessmentId": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "required": [
+            "configurationId",
+            "requestId",
+            "environmentSnapshotId",
+            "targetScopeId",
+            "authorityGrantIds",
+            "lifecycleState"
+          ]
+        }
+      ]
+    },
+    "relation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "recordType": {
+              "const": "relation"
+            },
+            "relationType": {
+              "enum": [
+                "supports",
+                "refutes",
+                "depends_on",
+                "assumes",
+                "implements",
+                "constrains",
+                "verified_by",
+                "validated_by",
+                "measured_by",
+                "monitored_by",
+                "recovered_by",
+                "invalidates",
+                "supersedes",
+                "composed_with",
+                "grants",
+                "revokes",
+                "derived_from",
+                "configured_by"
+              ]
+            },
+            "sourceRecordId": {
+              "$ref": "#/$defs/id"
+            },
+            "sourceRevisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "targetRecordId": {
+              "$ref": "#/$defs/id"
+            },
+            "targetRevisionId": {
+              "$ref": "#/$defs/id"
+            },
+            "scope": {
+              "$ref": "#/$defs/id"
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "relationType",
+            "sourceRecordId",
+            "sourceRevisionId",
+            "targetRecordId",
+            "targetRevisionId",
+            "scope",
+            "rationale"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,19 @@
+export type AssuranceRecordType = "artifact" | "configuration" | "evidence" | "claim" | "execution" | "grant" | "defeater";
+export type AssuranceRecord = {recordType:AssuranceRecordType;recordId:string;revisionId?:string;status?:string;lifecycleState?:string;freshnessState?:string;reviewState?:string;configurationId?:string;rootArtifactRevision?:string;dependencyLockId?:string;physicalModelRevision?:string;calibrationSetId?:string;envelopeRevisionId?:string;authorityPolicyRevision?:string;targetScopeId?:string;residualAssessmentId?:string};
+export type AssuranceRelation = {relationType:string;sourceRecordId:string;targetRecordId:string};
+export type AssuranceIssue = {code:string;recordId?:string;detail:string};
+const allowed=new Set(["supports","refutes","depends_on","assumes","implements","constrains","verified_by","validated_by","measured_by","monitored_by","recovered_by","invalidates","supersedes","composed_with","grants","revokes","derived_from","configured_by"]);
+export function inspectAssuranceModel(records:AssuranceRecord[],relations:AssuranceRelation[]):AssuranceIssue[]{
+ const issues:AssuranceIssue[]=[];const byId=new Map<string,AssuranceRecord>();
+ for(const r of records){if(byId.has(r.recordId))issues.push({code:"DUPLICATE_ID",recordId:r.recordId,detail:"Record identity is not unique."});else byId.set(r.recordId,r);}
+ for(const e of relations){if(!allowed.has(e.relationType))issues.push({code:"UNKNOWN_RELATION",detail:e.relationType});if(!byId.has(e.sourceRecordId)||!byId.has(e.targetRecordId))issues.push({code:"BROKEN_EDGE",detail:e.sourceRecordId+" -> "+e.targetRecordId});}
+ const configs=new Set(records.filter(r=>r.recordType==="configuration").map(r=>r.recordId));
+ for(const r of records){
+  if(r.recordType==="configuration")for(const f of ["rootArtifactRevision","dependencyLockId","physicalModelRevision","calibrationSetId","envelopeRevisionId","authorityPolicyRevision","targetScopeId"] as const)if(!r[f])issues.push({code:"INCOMPLETE_CONFIGURATION",recordId:r.recordId,detail:"Missing "+f});
+  if(r.recordType==="execution"){if(!r.configurationId||!configs.has(r.configurationId))issues.push({code:"EXECUTION_CONFIGURATION_MISSING",recordId:r.recordId,detail:"Execution must reference one existing configuration."});if(["interrupted","failed","unknown"].includes(r.lifecycleState??"")&&!r.residualAssessmentId)issues.push({code:"RESIDUAL_ASSESSMENT_MISSING",recordId:r.recordId,detail:"Abnormal execution lacks residual-state assessment."});}
+  if(r.recordType==="claim"&&r.status==="SUPPORTED"){const inc=relations.filter(e=>e.relationType==="supports"&&e.targetRecordId===r.recordId);if(!inc.length)issues.push({code:"UNSUPPORTED_CLAIM",recordId:r.recordId,detail:"SUPPORTED claim has no incoming support relation."});for(const e of inc){const s=byId.get(e.sourceRecordId);if(s?.recordType==="evidence"&&(s.freshnessState!=="current"||!["reviewed","accepted"].includes(s.reviewState??"")))issues.push({code:"INAPPLICABLE_SUPPORT",recordId:r.recordId,detail:"Supporting evidence is not current and reviewed/accepted."});}}
+ }
+ const graph=new Map<string,string[]>();for(const e of relations.filter(e=>e.relationType==="supports"&&byId.get(e.sourceRecordId)?.recordType==="claim")){const a=graph.get(e.sourceRecordId)??[];a.push(e.targetRecordId);graph.set(e.sourceRecordId,a);}
+ const visiting=new Set<string>(),visited=new Set<string>();const visit=(id:string):boolean=>{if(visiting.has(id))return true;if(visited.has(id))return false;visiting.add(id);for(const n of graph.get(id)??[])if(visit(n))return true;visiting.delete(id);visited.add(id);return false;};
+ for(const id of graph.keys())if(visit(id)){issues.push({code:"SUPPORT_CYCLE",recordId:id,detail:"Claim-support dependency contains a cycle."});break;}return issues;
+}

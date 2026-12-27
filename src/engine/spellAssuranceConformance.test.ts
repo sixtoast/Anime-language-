@@ -1,0 +1,23 @@
+import {describe,expect,it} from "vitest";
+import {inspectAssuranceModel,type AssuranceRecord,type AssuranceRelation} from "./spellAssuranceConformance";
+const cfg=(o:Partial<AssuranceRecord>={}):AssuranceRecord=>({recordType:"configuration",recordId:"CFG-1",rootArtifactRevision:"SPELL-R1",dependencyLockId:"LOCK-1",physicalModelRevision:"MODEL-R1",calibrationSetId:"CAL-1",envelopeRevisionId:"ENV-1",authorityPolicyRevision:"AUTH-R1",targetScopeId:"TARGET-A",...o});
+const ev=(o:Partial<AssuranceRecord>={}):AssuranceRecord=>({recordType:"evidence",recordId:"EV-1",freshnessState:"current",reviewState:"accepted",...o});
+const cl=(o:Partial<AssuranceRecord>={}):AssuranceRecord=>({recordType:"claim",recordId:"CL-1",status:"SUPPORTED",...o});
+const edge=(relationType:string,sourceRecordId:string,targetRecordId:string):AssuranceRelation=>({relationType,sourceRecordId,targetRecordId});
+describe("Spell assurance semantic conformance fixtures",()=>{
+it("[SAF-001] accepts complete configuration",()=>expect(inspectAssuranceModel([cfg()],[])).toEqual([]));
+it("[SAF-002] rejects duplicate record identity",()=>expect(inspectAssuranceModel([cfg(),cfg()],[]).map(x=>x.code)).toContain("DUPLICATE_ID"));
+it("[SAF-003] rejects missing physical-model binding",()=>expect(inspectAssuranceModel([cfg({physicalModelRevision:undefined})],[]).map(x=>x.code)).toContain("INCOMPLETE_CONFIGURATION"));
+it("[SAF-004] rejects execution with absent configuration",()=>expect(inspectAssuranceModel([{recordType:"execution",recordId:"EX-1",configurationId:"CFG-X"}],[]).map(x=>x.code)).toContain("EXECUTION_CONFIGURATION_MISSING"));
+it("[SAF-005] accepts execution bound to known configuration",()=>expect(inspectAssuranceModel([cfg(),{recordType:"execution",recordId:"EX-1",configurationId:"CFG-1"}],[])).toEqual([]));
+it("[SAF-006] requires residual assessment after interruption",()=>expect(inspectAssuranceModel([cfg(),{recordType:"execution",recordId:"EX-1",configurationId:"CFG-1",lifecycleState:"interrupted"}],[]).map(x=>x.code)).toContain("RESIDUAL_ASSESSMENT_MISSING"));
+it("[SAF-007] requires residual assessment after failed or unknown execution",()=>{for(const lifecycleState of ["failed","unknown"])expect(inspectAssuranceModel([cfg(),{recordType:"execution",recordId:"EX-1",configurationId:"CFG-1",lifecycleState}],[]).map(x=>x.code)).toContain("RESIDUAL_ASSESSMENT_MISSING");});
+it("[SAF-008] rejects SUPPORTED claim without support",()=>expect(inspectAssuranceModel([cl()],[]).map(x=>x.code)).toContain("UNSUPPORTED_CLAIM"));
+it("[SAF-009] accepts current reviewed evidence support",()=>expect(inspectAssuranceModel([ev(),cl()],[edge("supports","EV-1","CL-1")])).toEqual([]));
+it("[SAF-010] rejects stale supporting evidence",()=>expect(inspectAssuranceModel([ev({freshnessState:"stale"}),cl()],[edge("supports","EV-1","CL-1")]).map(x=>x.code)).toContain("INAPPLICABLE_SUPPORT"));
+it("[SAF-011] rejects unreviewed supporting evidence",()=>expect(inspectAssuranceModel([ev({reviewState:"unreviewed"}),cl()],[edge("supports","EV-1","CL-1")]).map(x=>x.code)).toContain("INAPPLICABLE_SUPPORT"));
+it("[SAF-012] rejects missing relation endpoints",()=>expect(inspectAssuranceModel([],[edge("supports","MISSING-A","MISSING-B")]).map(x=>x.code)).toContain("BROKEN_EDGE"));
+it("[SAF-013] rejects unknown relation type",()=>expect(inspectAssuranceModel([],[edge("magic_link","A","B")]).map(x=>x.code)).toContain("UNKNOWN_RELATION"));
+it("[SAF-014] detects circular claim-support dependencies",()=>{const a=cl({recordId:"CL-A"}),b=cl({recordId:"CL-B"});expect(inspectAssuranceModel([a,b],[edge("supports","CL-A","CL-B"),edge("supports","CL-B","CL-A")]).map(x=>x.code)).toContain("SUPPORT_CYCLE");});
+it("[SAF-015] preserves UNKNOWN without demanding evidence",()=>expect(inspectAssuranceModel([cl({status:"UNKNOWN"})],[])).toEqual([]));
+});
