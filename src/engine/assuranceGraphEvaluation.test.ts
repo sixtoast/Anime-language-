@@ -37,4 +37,6 @@ it("[ARG-055] missing claimId target is a graph-integrity defect",()=>{const r=r
 it("[ARG-056] duplicate record identifiers are reported",()=>{const r=run([{...ev("E1")},{...ev("E1")}],[arg()],[claim()]);expect(r.graph.valid).toBe(false);expect(r.graph.missingReferences.some(x=>x.includes("duplicate record identifier"))).toBe(true);});
 
 it("[ARG-057] policy-required claim classes cannot be bypassed by optional claim flags",()=>{const pol:DecisionPolicy={id:"POL",version:"1",authorityId:"AUTH",sourceRecordId:"SRC",requiredClaimIds:[],requiredClaimClasses:["hazard"],approved:true};const r=run([{id:"U",kind:"assumption",state:"UNKNOWN"}],[arg("A1",["U"])],[claim("C1",["A1"],{required:false,claimClass:"hazard"})],[],pol);expect(r.state).toBe("NOT_ESTABLISHED");});
+
+it("[ARG-058] excessive nested depth returns UNKNOWN without unbounded recursion",()=>{const ps:Premise[]=[];const as:Argument[]=[];const cs:Claim[]=[];for(let i=0;i<140;i++){const pid="P"+i;ps.push(i===139?ev("E-LAST"):{id:pid,kind:"claim",claimId:"C"+(i+1)});if(i===139)ps[ps.length-1]={id:pid,kind:"evidence",disposition:"supports",freshness:"current",review:"accepted"};as.push(arg("A"+i,[pid],"C"+i));cs.push(claim("C"+i,["A"+i]));}const r=run(ps,as,cs);expect(r.claimEvaluations.C0.state).toBe("UNKNOWN");});
 });

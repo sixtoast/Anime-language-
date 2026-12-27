@@ -6,7 +6,7 @@
 
 ## 1. Executive result
 
-WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-057.
+WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-058.
 
 The extension introduces:
 - recursive subordinate-claim evaluation with memoisation;
@@ -46,7 +46,7 @@ The evaluator does not infer physical independence from recursive structure. In 
 
 ## 4. Cycle detection and fail-closed behaviour
 
-A depth-first traversal uses three colours (unvisited, active, complete) and a recursion stack. An edge to an active node identifies a directed cycle. The report includes a closed path, for example `C1 → C2 → C1`.
+An iterative depth-first traversal uses three colours (unvisited, active, complete) and an explicit traversal stack, so cycle detection does not consume the JavaScript call stack. Recursive claim evaluation is additionally bounded at 128 nested levels; exceeding the bound returns UNKNOWN with an explicit reason rather than risking unbounded recursion. An edge to an active node identifies a directed cycle. The report includes a closed path, for example `C1 → C2 → C1`.
 
 Every claim participating in a detected support cycle is quarantined as UNKNOWN. The evaluator does not recurse indefinitely, does not use a cycle as evidence for itself and does not classify circular support as REFUTED. The overall decision cannot become ACCEPTABLE_WITHIN_SCOPE while a support cycle exists.
 
@@ -125,7 +125,7 @@ No thermal coefficient, mana cost, field law, threshold or physical result is in
 
 ## 9. Conformance fixtures
 
-The new Vitest suite defines ARG-029–ARG-057 (29 cases) covering:
+The new Vitest suite defines ARG-029–ARG-058 (30 cases) covering:
 - single- and multi-level nested claims;
 - missing subordinate claims;
 - two- and three-node support cycles;
@@ -155,7 +155,7 @@ The v2 schema is additive and records the new graph, scope and policy structures
 - The evaluator's structural resolution linkage does not adjudicate evidence sufficiency.
 - Scope matching is exact identifier matching; no hierarchy, wildcard, inheritance or set-containment semantics are inferred.
 - Temporal validity uses explicit ISO date-time strings and the supplied evaluation timestamp; clock synchronisation and trusted timestamp provenance are outside this evaluator.
-- Claim-class completeness is only as reliable as the policy's authoritative taxonomy and claim classification. Class membership is enforced as required for this decision; this does not prove the taxonomy is exhaustive.
+- Recursive evaluation is deliberately bounded at 128 nested levels; deeper graphs fail closed as UNKNOWN and require graph decomposition or a future iterative evaluator.\n- Claim-class completeness is only as reliable as the policy's authoritative taxonomy and claim classification. Class membership is enforced as required for this decision; this does not prove the taxonomy is exhaustive.
 - The evaluator does not discover hazards, infer missing classes, or prove policy exhaustiveness.
 - Evidence independence across nested claim lineages is not computed; no statistical independence is asserted.
 - Typed provenance and runtime graphs require separate validation algorithms.
