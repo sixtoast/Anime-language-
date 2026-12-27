@@ -158,14 +158,14 @@ export function evaluateAssuranceGraph(
   const dMap=new Map(defeaters.map(x=>[x.id,x]));
   const argumentEvaluations:Record<string,Evaluation>={};
   const claimEvaluations:Record<string,Evaluation>={};
-  const missing:string[]=[];
+  const missing:string[]=[];\n  const duplicateIds=[...premises.map(x=>x.id),...arguments_.map(x=>x.id),...claims.map(x=>x.id),...defeaters.map(x=>x.id)].filter((id,i,all)=>all.indexOf(id)!==i);\n  for(const id of unique(duplicateIds)) missing.push("duplicate record identifier across graph namespaces: "+id);
   const cycles=cyclesFor(claims,arguments_,premises);
   for(const a of arguments_) {
     if(!cMap.has(a.conclusionClaimId)) missing.push("argument "+a.id+" concludes missing claim "+a.conclusionClaimId);
     for(const id of a.premiseIds) if(!pMap.has(id)) missing.push("argument "+a.id+" references missing premise "+id);
     for(const id of a.defeaterIds??[]) if(!dMap.has(id)) missing.push("argument "+a.id+" references missing defeater "+id);
   }
-  for(const c of claims) for(const id of c.argumentIds) {
+  for(const p of premises) if(p.kind==="claim" && p.claimId && !cMap.has(p.claimId)) missing.push("premise "+p.id+" references missing claim "+p.claimId);\n  for(const c of claims) for(const id of c.argumentIds) {
     if(!aMap.has(id)) missing.push("claim "+c.id+" references missing argument "+id);
     else if(aMap.get(id)!.conclusionClaimId!==c.id) missing.push("argument "+id+" conclusion does not match owning claim "+c.id);
   }

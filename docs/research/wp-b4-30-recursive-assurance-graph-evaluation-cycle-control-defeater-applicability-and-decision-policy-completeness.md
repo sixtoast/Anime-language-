@@ -125,7 +125,7 @@ No thermal coefficient, mana cost, field law, threshold or physical result is in
 
 ## 9. Conformance fixtures
 
-The new Vitest suite defines ARG-029–ARG-054 (26 cases) covering:
+The new Vitest suite defines ARG-029–ARG-056 (28 cases) covering:
 - single- and multi-level nested claims;
 - missing subordinate claims;
 - two- and three-node support cycles;
