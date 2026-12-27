@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.29 — Argument Evaluation, Defeater Resolution, Evidence Independence and Assurance Decision Semantics](wp-b4-29-argument-evaluation-defeater-resolution-evidence-independence-and-assurance-decision-semantics.md) — introduces explicit ALL/ANY/AT_LEAST argument operators, conditional premises, defeater dispositions, declared evidence-independence groups, claim aggregation and conservative assurance decisions. Adds 24 fixtures; tests authored but not executed and schema not independently meta-validated. No canon change or simulation.
+
 - [WP-B4.28 — Full Assurance Record Coverage, Relation Typing and Cross-Record Semantic Validation](wp-b4-28-full-assurance-record-coverage-relation-typing-and-cross-record-semantic-validation.md) — expands the assurance record catalogue, adds directed relation endpoint contracts, configuration/evidence applicability checks, authority grant/revocation semantics, delegation attenuation checks and 13 additional conformance fixtures. Tests authored but not executed; no schema meta-validation or physical simulation claimed.
 
 - [WP-B4.27 — Assurance Schema Formalisation and Executable Conformance Fixtures](wp-b4-27-assurance-schema-formalisation-and-executable-conformance-fixtures.md) — introduces a Draft 2020-12 record schema, semantic conformance checker and fifteen executable fixtures covering identity, configuration bindings, execution references, residual-state obligations, evidence freshness, relation integrity and support cycles. Tests authored but not executed; schema not independently meta-schema validated. No canon change or simulation.

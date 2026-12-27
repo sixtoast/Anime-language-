@@ -1,0 +1,33 @@
+import {describe,expect,it} from "vitest";
+import {evaluateAssuranceArguments,type Premise,type Argument,type Claim,type Defeater} from "./assuranceArgumentEvaluation";
+const e=(id:string,group=id,disposition:"supports"|"refutes"|"neutral"="supports"):Premise=>({id,kind:"evidence",freshness:"current",review:"accepted",disposition,independenceGroup:group});
+const a=(o:Partial<Argument>={}):Argument=>({id:"A1",conclusionClaimId:"C1",operator:"ALL",premiseIds:["E1"],...o});
+const c=(o:Partial<Claim>={}):Claim=>({id:"C1",argumentIds:["A1"],aggregation:"ANY",...o});
+const run=(premises:Premise[],args:Argument[]= [a()],claims:Claim[]=[c()],defeaters:Defeater[]=[])=>
+ evaluateAssuranceArguments(premises,args,claims,defeaters);
+describe("WP-B4.29 argument semantics",()=>{
+it("[ARG-001] all supported premises support an ALL argument",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"SUPPORTED"}],[a({premiseIds:["E1","P"]})]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-002] one refuted premise defeats ALL",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"REFUTED"}],[a({premiseIds:["E1","P"]})]).state).toBe("REJECTED"));
+it("[ARG-003] one supported premise is sufficient for ANY",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({operator:"ANY",premiseIds:["E1","P"]})]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-004] all refuted premises reject ANY",()=>expect(run([{id:"P1",kind:"assumption",state:"REFUTED"},{id:"P2",kind:"assumption",state:"REFUTED"}],[a({operator:"ANY",premiseIds:["P1","P2"]})]).state).toBe("REJECTED"));
+it("[ARG-005] missing premise remains UNKNOWN",()=>expect(run([e("E1")],[a({premiseIds:["E1","MISSING"]})]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-006] unresolved assumption makes an otherwise supported argument conditional",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({premiseIds:["E1"],conditionalOn:["P"]})]).state).toBe("CONDITIONAL"));
+it("[ARG-007] refuted conditional premise does not get silently passed",()=>expect(run([{id:"P",kind:"assumption",state:"REFUTED"}],[a({premiseIds:["P"],conditionalOn:["P"]})]).state).toBe("REJECTED"));
+it("[ARG-008] stale evidence is not supporting evidence",()=>expect(run([{...e("E1"),freshness:"stale"}]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-009] unreviewed evidence is not supporting evidence",()=>expect(run([{...e("E1"),review:"unreviewed"}]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-010] refuting evidence defeats an ALL argument",()=>expect(run([e("E1"),e("E2","G2","refutes")],[a({premiseIds:["E1","E2"]})]).state).toBe("REJECTED"));
+it("[ARG-011] open defeater challenges otherwise supported argument",()=>expect(run([e("E1")],[a({defeaterIds:["D1"]})],[c()],[{id:"D1",disposition:"open"}]).state).toBe("CHALLENGED"));
+it("[ARG-012] upheld defeater rejects argument",()=>expect(run([e("E1")],[a({defeaterIds:["D1"]})],[c()],[{id:"D1",disposition:"upheld"}]).state).toBe("REJECTED"));
+it("[ARG-013] resolved defeater requires resolution evidence",()=>expect(run([e("E1")],[a({defeaterIds:["D1"]})],[c()],[{id:"D1",disposition:"resolved_in_favour"}]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-014] resolved defeater with evidence permits argument evaluation",()=>expect(run([e("E1")],[a({defeaterIds:["D1"]})],[c()],[{id:"D1",disposition:"resolved_in_favour",resolutionEvidenceIds:["E2"]}]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-015] two reports from one independence group count once",()=>{const r=run([e("E1","SAME"),e("E2","SAME")],[a({premiseIds:["E1","E2"],operator:"AT_LEAST",threshold:2})]);expect(r.state).toBe("NOT_ESTABLISHED");expect(r.claimEvaluations.A1.independentSupportCount).toBe(1);});
+it("[ARG-016] two independent sources satisfy AT_LEAST two",()=>expect(run([e("E1","S1"),e("E2","S2")],[a({premiseIds:["E1","E2"],operator:"AT_LEAST",threshold:2})]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-017] invalid threshold yields UNKNOWN",()=>expect(run([e("E1")],[a({operator:"AT_LEAST",threshold:2})]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-018] claim ANY aggregation accepts one supported argument",()=>{const args=[a({id:"A1",premiseIds:["E1"]}),a({id:"A2",premiseIds:["P"]})];const claims=[c({argumentIds:["A1","A2"],aggregation:"ANY"})];expect(run([e("E1"),{id:"P",kind:"assumption",state:"REFUTED"}],args,claims).state).toBe("ACCEPTABLE_WITHIN_SCOPE");});
+it("[ARG-019] claim ALL aggregation requires every argument",()=>{const args=[a({id:"A1",premiseIds:["E1"]}),a({id:"A2",premiseIds:["P"]})];const claims=[c({argumentIds:["A1","A2"],aggregation:"ALL"})];expect(run([e("E1"),{id:"P",kind:"assumption",state:"UNKNOWN"}],args,claims).state).toBe("NOT_ESTABLISHED");});
+it("[ARG-020] optional claim does not block required claim acceptance",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({id:"A1",premiseIds:["E1"]}),a({id:"A2",conclusionClaimId:"C2",premiseIds:["P"]})],[c(),c({id:"C2",argumentIds:["A2"],required:false})]).state).toBe("ACCEPTABLE_WITHIN_SCOPE"));
+it("[ARG-021] required conditional claim yields conditional decision",()=>expect(run([e("E1"),{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({premiseIds:["E1"],conditionalOn:["P"]})]).state).toBe("CONDITIONAL"));
+it("[ARG-022] challenged required claim cannot be accepted",()=>expect(run([e("E1")],[a({defeaterIds:["D"]})],[c()],[{id:"D",disposition:"open"}]).state).toBe("CHALLENGED"));
+it("[ARG-023] required unknown claim remains not established",()=>expect(run([{id:"P",kind:"assumption",state:"UNKNOWN"}],[a({premiseIds:["P"]})]).state).toBe("NOT_ESTABLISHED"));
+it("[ARG-024] argument with no premises remains UNKNOWN",()=>expect(run([],[a({premiseIds:[]})]).state).toBe("NOT_ESTABLISHED"));
+});
