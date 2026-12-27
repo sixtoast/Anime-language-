@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sixtoast/Anime-language-/blob/feat/v1-9-fixture-coverage-audit-2026-11-11/docs/schemas/assurance-argument-model-v2.schema.json",
+  "title": "Assurance Argument Model v2",
+  "description": "Additive recursive assurance graph, defeater scope and decision policy schema. Structural validity does not establish real-world truth or policy exhaustiveness.",
+  "type": "object",
+  "required": [
+    "premises",
+    "arguments",
+    "claims",
+    "defeaters",
+    "context"
+  ],
+  "properties": {
+    "premises": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/premise"
+      }
+    },
+    "arguments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/argument"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "defeaters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/defeater"
+      }
+    },
+    "context": {
+      "$ref": "#/$defs/context"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "claimIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "argumentIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "configurationIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "targetIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "environmentIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "operatingEnvelopeIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "premise": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "evidence",
+            "assumption",
+            "claim"
+          ]
+        },
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "SUPPORTED",
+            "REFUTED",
+            "UNKNOWN",
+            "CONDITIONAL"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "supports",
+            "refutes",
+            "neutral"
+          ]
+        },
+        "freshness": {
+          "enum": [
+            "current",
+            "reviewDue",
+            "stale",
+            "invalid",
+            "unknown"
+          ]
+        },
+        "review": {
+          "enum": [
+            "accepted",
+            "reviewed",
+            "unreviewed",
+            "rejected"
+          ]
+        },
+        "independenceGroup": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "claim"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "claimId"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "argument": {
+      "type": "object",
+      "required": [
+        "id",
+        "conclusionClaimId",
+        "operator",
+        "premiseIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "conclusionClaimId": {
+          "$ref": "#/$defs/id"
+        },
+        "operator": {
+          "enum": [
+            "ALL",
+            "ANY",
+            "AT_LEAST"
+          ]
+        },
+        "premiseIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "threshold": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "defeaterIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "conditionalOn": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operator": {
+                "const": "AT_LEAST"
+              }
+            },
+            "required": [
+              "operator"
+            ]
+          },
+          "then": {
+            "required": [
+              "threshold"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "argumentIds",
+        "aggregation"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "argumentIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "aggregation": {
+          "enum": [
+            "ANY",
+            "ALL"
+          ]
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        },
+        "claimClass": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "defeater": {
+      "type": "object",
+      "required": [
+        "id",
+        "disposition"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "disposition": {
+          "enum": [
+            "open",
+            "resolved_in_favour",
+            "upheld"
+          ]
+        },
+        "resolutionEvidenceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "addressesClaimIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "required": [
+        "evaluatedAt"
+      ],
+      "properties": {
+        "evaluatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "configurationId": {
+          "$ref": "#/$defs/id"
+        },
+        "targetId": {
+          "$ref": "#/$defs/id"
+        },
+        "environmentId": {
+          "$ref": "#/$defs/id"
+        },
+        "operatingEnvelopeId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "id",
+        "requiredClaimIds",
+        "requiredClaimClasses"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "authorityId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceRecordId": {
+          "$ref": "#/$defs/id"
+        },
+        "requiredClaimIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "requiredClaimClasses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "applicability": {
+          "$ref": "#/$defs/scope"
+        },
+        "approved": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

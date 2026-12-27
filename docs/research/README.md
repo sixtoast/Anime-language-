@@ -8,6 +8,8 @@ Unknown is a valid status. Do not fill gaps by inventing rules or promoting plau
 
 ## Foundational magic-system research
 
+- [WP-B4.30 — Recursive Assurance Graph Evaluation, Cycle Control, Defeater Applicability and Decision-Policy Completeness](wp-b4-30-recursive-assurance-graph-evaluation-cycle-control-defeater-applicability-and-decision-policy-completeness.md) — adds recursive claim evaluation, exact support-cycle reporting, scope- and time-aware defeater applicability, proposition-linked resolution records and explicit decision-policy coverage checks. Adds 26 fixtures (ARG-029–ARG-054). Tests authored but not executed; schema meta-validation not performed. No canon change or simulation.
+
 - [WP-B4.29 — Argument Evaluation, Defeater Resolution, Evidence Independence and Assurance Decision Semantics](wp-b4-29-argument-evaluation-defeater-resolution-evidence-independence-and-assurance-decision-semantics.md) — introduces explicit ALL/ANY/AT_LEAST argument operators, conditional premises, defeater dispositions, declared evidence-independence groups, claim aggregation and conservative assurance decisions. Adds 24 fixtures; tests authored but not executed and schema not independently meta-validated. No canon change or simulation.
 
 - [WP-B4.28 — Full Assurance Record Coverage, Relation Typing and Cross-Record Semantic Validation](wp-b4-28-full-assurance-record-coverage-relation-typing-and-cross-record-semantic-validation.md) — expands the assurance record catalogue, adds directed relation endpoint contracts, configuration/evidence applicability checks, authority grant/revocation semantics, delegation attenuation checks and 13 additional conformance fixtures. Tests authored but not executed; no schema meta-validation or physical simulation claimed.
