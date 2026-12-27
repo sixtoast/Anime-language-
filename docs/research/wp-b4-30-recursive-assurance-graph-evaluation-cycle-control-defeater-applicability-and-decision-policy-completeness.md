@@ -6,7 +6,7 @@
 
 ## 1. Executive result
 
-WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-056.
+WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-057.
 
 The extension introduces:
 - recursive subordinate-claim evaluation with memoisation;
@@ -92,7 +92,7 @@ A decision policy explicitly identifies:
 - policy applicability scope;
 - approval state.
 
-The evaluator checks whether required IDs exist, whether every required claim class is represented, whether the policy applies to the evaluation context, and whether version, authority, source and approval are present.
+The evaluator checks whether required IDs exist, whether every required claim class is represented, whether the policy applies to the evaluation context, and whether version, authority, source and approval are present. Policy-listed claim IDs and every claim belonging to a policy-required class are treated as required for the decision, even if an individual claim record is marked optional.
 
 Three concepts remain separate:
 - **Decision state:** result of evaluating the declared required claims.
@@ -125,7 +125,7 @@ No thermal coefficient, mana cost, field law, threshold or physical result is in
 
 ## 9. Conformance fixtures
 
-The new Vitest suite defines ARG-029–ARG-056 (28 cases) covering:
+The new Vitest suite defines ARG-029–ARG-057 (29 cases) covering:
 - single- and multi-level nested claims;
 - missing subordinate claims;
 - two- and three-node support cycles;
@@ -155,7 +155,7 @@ The v2 schema is additive and records the new graph, scope and policy structures
 - The evaluator's structural resolution linkage does not adjudicate evidence sufficiency.
 - Scope matching is exact identifier matching; no hierarchy, wildcard, inheritance or set-containment semantics are inferred.
 - Temporal validity uses explicit ISO date-time strings and the supplied evaluation timestamp; clock synchronisation and trusted timestamp provenance are outside this evaluator.
-- Claim-class completeness is only as reliable as the policy's authoritative taxonomy and claim classification.
+- Claim-class completeness is only as reliable as the policy's authoritative taxonomy and claim classification. Class membership is enforced as required for this decision; this does not prove the taxonomy is exhaustive.
 - The evaluator does not discover hazards, infer missing classes, or prove policy exhaustiveness.
 - Evidence independence across nested claim lineages is not computed; no statistical independence is asserted.
 - Typed provenance and runtime graphs require separate validation algorithms.

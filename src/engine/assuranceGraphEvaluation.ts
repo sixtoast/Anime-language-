@@ -249,7 +249,7 @@ export function evaluateAssuranceGraph(
   for(const c of claims) evaluateClaim(c.id);
   for(const a of arguments_) if(!argumentEvaluations[a.id]) evaluateArgument(a.id);
   const blockers:string[]=[],warnings:string[]=[];
-  const required=claims.filter(c=>c.required!==false);
+  const policyRequiredIds=new Set(policy?.requiredClaimIds??[]);\n  const policyRequiredClasses=new Set(policy?.requiredClaimClasses??[]);\n  const required=claims.filter(c=>c.required!==false || policyRequiredIds.has(c.id) || (!!c.claimClass && policyRequiredClasses.has(c.claimClass)));
   for(const c of required) {
     const e=claimEvaluations[c.id];
     if(!e||e.state==="UNKNOWN") blockers.push("Required claim "+c.id+" is not established.");
