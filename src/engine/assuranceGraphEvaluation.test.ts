@@ -32,4 +32,7 @@ it("[ARG-051] subordinate refutation propagates to parent argument",()=>{const p
 it("[ARG-052] subordinate conditional state propagates",()=>{const p=[ev("E1"),{id:"P",kind:"claim" as const,claimId:"C1"}];const r=run([ev("E1"),{id:"U",kind:"assumption",state:"UNKNOWN"},...p.slice(1)],[arg("A1",["E1","U"]),arg("A2",["P"],"C2")],[claim("C1",["A1"]),claim("C2",["A2"])]);expect(r.claimEvaluations.C2.state).toBe("UNKNOWN");});
 it("[ARG-053] argument-to-claim ownership mismatch is invalid",()=>{const r=run([ev("E1")],[arg("A1",["E1"],"C2")],[claim()]);expect(r.graph.valid).toBe(false);});
 it("[ARG-054] declared evidence groups are not merged across separate claim levels",()=>{const p=[ev("E1","SAME"),{id:"SUB",kind:"claim" as const,claimId:"C1"},ev("E2","SAME")];const r=run(p,[arg("A1",["E1"]),arg("A2",["SUB","E2"],"C2")],[claim(),claim("C2",["A2"])]);expect(r.claimEvaluations.C2.state).toBe("SUPPORTED");});
+
+it("[ARG-055] missing claimId target is a graph-integrity defect",()=>{const r=run([{id:"P",kind:"claim",claimId:"ABSENT"}],[arg("A1",["P"])],[claim()]);expect(r.graph.valid).toBe(false);expect(r.graph.missingReferences.some(x=>x.includes("missing claim ABSENT"))).toBe(true);});
+it("[ARG-056] duplicate record identifiers are reported",()=>{const r=run([{...ev("E1")},{...ev("E1")}],[arg()],[claim()]);expect(r.graph.valid).toBe(false);expect(r.graph.missingReferences.some(x=>x.includes("duplicate record identifier"))).toBe(true);});
 });

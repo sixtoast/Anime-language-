@@ -6,7 +6,7 @@
 
 ## 1. Executive result
 
-WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-054.
+WP-B4.29 established premise, argument, defeater and claim aggregation semantics. Its evaluator did not recursively resolve claim-valued premises. It also treated every attached defeater as globally relevant to its argument and had no explicit top-level policy coverage model. WP-B4.30 closes these model-level gaps with a second-generation evaluator and adversarial fixtures ARG-029–ARG-056.
 
 The extension introduces:
 - recursive subordinate-claim evaluation with memoisation;
