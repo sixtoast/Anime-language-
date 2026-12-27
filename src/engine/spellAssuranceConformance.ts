@@ -2,7 +2,7 @@ export type AssuranceRecordType =
   | "artifact" | "configuration" | "evidence" | "claim" | "execution" | "grant" | "defeater"
   | "argument" | "context" | "assumption" | "justification" | "loss" | "hazard" | "causalScenario"
   | "safetyConstraint" | "risk" | "residualRisk" | "requirement" | "contract" | "interface" | "module"
-  | "dependency" | "capabilityGrant" | "rootDefinition" | "dependencyLock" | "operatingEnvelope"
+  | "dependency" | "physicalModel" | "capabilityGrant" | "rootDefinition" | "dependencyLock" | "operatingEnvelope"
   | "calibration" | "testPlan" | "testCase" | "testResult" | "monitor" | "recoveryProcedure"
   | "changeRequest" | "impactAssessment" | "reviewFinding" | "waiver" | "approval"
   | "qualificationDecision" | "revocationEvent" | "postOperationAssessment" | "agent";

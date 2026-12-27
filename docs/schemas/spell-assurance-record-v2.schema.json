@@ -136,6 +136,7 @@
                 "interface",
                 "module",
                 "dependency",
+                "physicalModel",
                 "capabilityGrant",
                 "rootDefinition",
                 "dependencyLock",
