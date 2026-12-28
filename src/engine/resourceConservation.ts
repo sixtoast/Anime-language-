@@ -93,6 +93,43 @@ const safeTicks = (value: unknown): value is number =>
 const isConservationEvidence = (value: unknown): value is ConservationEvidence =>
   value === "PASS" || value === "FAIL" || value === "UNKNOWN" || value === "UNAVAILABLE";
 
+function hasMalformedConservationEvidenceState(contract: ConservationContractInput): boolean {
+  const contractStates: unknown[] = [
+    contract.contractEvidence,
+    contract.boundaryEvidence,
+    contract.uncertaintyPolicyEvidence
+  ];
+  if (contractStates.some((state) => !isConservationEvidence(state))) return true;
+
+  const quantityGroups: unknown[] = [
+    contract.openingState,
+    contract.sources,
+    contract.permittedInputs,
+    contract.closingState,
+    contract.sinks,
+    contract.permittedOutputs
+  ];
+  for (const group of quantityGroups) {
+    if (!Array.isArray(group)) continue;
+    for (const term of group) {
+      if (term && typeof term === "object" &&
+          !isConservationEvidence((term as { evidence?: unknown }).evidence)) {
+        return true;
+      }
+    }
+  }
+
+  if (Array.isArray(contract.declaredLosses)) {
+    for (const loss of contract.declaredLosses) {
+      if (loss && typeof loss === "object" &&
+          !isConservationEvidence((loss as { permittedPathwayEvidence?: unknown }).permittedPathwayEvidence)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function evidencePass(
   state: ConservationEvidence,
   code: string,
@@ -217,6 +254,9 @@ export function evaluateConservationContract(
       compareIsoTimes(contract.evaluationTime, contract.validInterval.end) > 0 ||
       !safeTicks(contract.toleranceTicks)) {
     return invalid("CONSERVATION-CONTRACT-INVALID", "Contract identity, resource, unit contract, boundary, valid interval, evaluation time and explicit non-negative tolerance are required.");
+  }
+  if (hasMalformedConservationEvidenceState(contract)) {
+    return invalid("CONSERVATION-EVIDENCE-STATE-INVALID", "Contract, quantity and permitted-loss evidence states must use a recognised v1.9 evidence value.");
   }
   if (compareIsoTimes(contract.evaluationTime, contract.validInterval.start) === 0 ||
       compareIsoTimes(contract.evaluationTime, contract.validInterval.end) === 0) {
