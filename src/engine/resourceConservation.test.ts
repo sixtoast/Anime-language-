@@ -228,6 +228,36 @@ describe("Arcane Incantations v1.9 conservation and reconciliation", () => {
       .toBe("CONSERVATION-INVALID-CONTRACT");
   });
 
+  it("[RES19-CONS-011] rejects malformed evidence states without collapsing recognised non-passing evidence", () => {
+    const malformedQuantity = evaluateConservationContract(contract({
+      sources: [quantity(20, { evidence: "PENDING" as ConservationQuantity["evidence"] })]
+    }));
+    expect(malformedQuantity).toMatchObject({
+      outcome: "CONSERVATION-INVALID-CONTRACT",
+      diagnostics: [expect.objectContaining({ code: "CONSERVATION-EVIDENCE-STATE-INVALID" })]
+    });
+
+    const malformedContractEvidence = evaluateConservationContract(contract({
+      boundaryEvidence: "PENDING" as ConservationContractInput["boundaryEvidence"]
+    }));
+    expect(malformedContractEvidence.outcome).toBe("CONSERVATION-INVALID-CONTRACT");
+
+    const malformedLossEvidence = evaluateConservationContract(contract({
+      declaredLosses: [lossQuantity(10, {
+        permittedPathwayEvidence: "PENDING" as ConservationLossQuantity["permittedPathwayEvidence"]
+      })]
+    }));
+    expect(malformedLossEvidence.outcome).toBe("CONSERVATION-INVALID-CONTRACT");
+
+    const recognisedFailure = evaluateConservationContract(contract({
+      sources: [quantity(20, { evidence: "FAIL" })]
+    }));
+    expect(recognisedFailure).toMatchObject({
+      outcome: "CONSERVATION-UNRESOLVED",
+      diagnostics: [expect.objectContaining({ code: "CONSERVATION-TERM-EVIDENCE-FAIL" })]
+    });
+  });
+
   it("[RES19-TIME-001] preserves nanosecond ordering and timezone-offset equivalence", () => {
     const preciseInterval = {
       start: "2026-01-01T00:00:00.000000001Z",
