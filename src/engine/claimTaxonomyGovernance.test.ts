@@ -4,7 +4,7 @@ const cls=(id:string,more:Partial<ClaimTaxonomy["classes"][number]>={})=>({id,la
 const tax=(classes:ClaimTaxonomy["classes"]=[cls("hazard")],more:Partial<ClaimTaxonomy>={}):ClaimTaxonomy=>({id:"TAX",version:"1.0.0",status:"approved",ownerId:"OWNER",authorityId:"AUTH",sourceRecordId:"SRC",classes,...more});
 const pol=(more:Partial<TaxonomyPolicyBinding>={}):TaxonomyPolicyBinding=>({policyId:"POL",policyVersion:"1",taxonomyId:"TAX",taxonomyVersion:"1.0.0",authorityId:"AUTH",approved:true,requiredClassIds:["hazard"],...more});
 describe("WP-B4.31 taxonomy governance",()=>{
-it("[TAX-001] approved, version-pinned taxonomy validates",()=>expect(validateClaimTaxonomy(tax(),pol(),[],"2026-12-29T00:00:00Z").valid).toBe(true));
+it("[TAX-001] approved, version-pinned taxonomy validates",()=>expect(validateClaimTaxonomy(tax(),pol(),[{claimId:"C1",classId:"hazard"}],"2026-12-29T00:00:00Z").valid).toBe(true));
 it("[TAX-002] draft taxonomy cannot govern acceptance",()=>expect(validateClaimTaxonomy(tax([],{status:"draft"}),pol(),[],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-003] missing owner authority or source is rejected",()=>expect(validateClaimTaxonomy(tax([],{ownerId:undefined,authorityId:undefined,sourceRecordId:undefined}),pol(),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="TAXONOMY_GOVERNANCE_METADATA_MISSING")).toBe(true));
 it("[TAX-004] policy taxonomy version mismatch is rejected",()=>expect(validateClaimTaxonomy(tax(),pol({taxonomyVersion:"2.0.0"}),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="TAXONOMY_VERSION_MISMATCH")).toBe(true));

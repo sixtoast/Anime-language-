@@ -78,7 +78,7 @@ Missing provenance is not treated as independence. The evaluator returns UNKNOWN
 
 This prevents an evidence item from gaining apparent independence simply because its ancestry was not recorded. It also makes lineage repair explicit: add the missing source record, correct the derivation edges, or retain UNKNOWN if the origin cannot be recovered.
 
-The evaluator does not infer lineage from file names, authorship, publication count or textual similarity. Those can be additional review signals, but they are not proof of common origin.
+Repeated evidence identifiers are explicitly reported as the same evidence rather than being silently deduplicated. The evaluator does not infer lineage from file names, authorship, publication count or textual similarity. Those can be additional review signals, but they are not proof of common origin.
 
 ## 6. Taxonomy governance model
 
@@ -107,7 +107,7 @@ A taxonomy that is draft, retired, outside its effective period, missing governa
 
 A class ID denotes a stable meaning. If its definition or inclusion/exclusion criteria change materially, the new taxonomy must allocate a new class ID and provide an explicit migration relationship. Reusing the old ID for a new meaning is a semantic identity defect.
 
-Removed classes should remain as retired records rather than disappearing. Retirement requires replacement class IDs or an explicitly documented no-replacement rationale. Every replacement reference must resolve in the new taxonomy.
+Removed classes should remain as retired records rather than disappearing. Retirement requires replacement class IDs or an explicitly documented no-replacement rationale. Every replacement reference must resolve in the new taxonomy. Required policy classes must also be represented by at least one claim assignment in the evaluated graph. Invalid effective-period timestamps are rejected.
 
 A taxonomy version change must be explicit. Changed content under the same version is reported. A policy cannot silently follow the latest taxonomy; it pins the exact taxonomy version it was approved against.
 
@@ -144,9 +144,9 @@ The example introduces no temperature threshold, mana coefficient, physical law 
 
 ## 10. Conformance fixtures
 
-The provenance evaluator adds PRV-001–PRV-016 covering common ancestry, distinct recorded lineages, canonical source identity, missing bindings, partial/unknown lineage, cycles, dangling references, invalid terminal artefact kinds, duplicate bindings/nodes and multi-source overlap.
+The provenance evaluator adds PRV-001–PRV-017 covering common ancestry, distinct recorded lineages, canonical source identity, missing bindings, partial/unknown lineage, cycles, dangling references, invalid terminal artefact kinds, duplicate bindings/nodes and multi-source overlap.
 
-The taxonomy evaluator adds TAX-001–TAX-017 covering approval, governance metadata, version pinning, required class coverage, inactive classes, incomplete definitions, duplicate IDs, invalid assignments, effective periods, semantic redefinition, retirement and replacement references.
+The taxonomy evaluator adds TAX-001–TAX-020 covering approval, governance metadata, version pinning, required class coverage, inactive classes, incomplete definitions, duplicate IDs, invalid assignments, effective periods, semantic redefinition, retirement and replacement references.
 
 These are authored Vitest fixtures. They have not been executed in this environment.
 

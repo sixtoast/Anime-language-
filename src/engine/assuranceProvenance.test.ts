@@ -20,4 +20,6 @@ it("[PRV-013] duplicate provenance node IDs are reported",()=>{const r=assessEvi
 it("[PRV-014] duplicate derivation paths to one source remain one group",()=>{const r=assessEvidenceProvenance(["E1","E2"],[b("E1","R1"),b("E2","R2")],[n("R1"),n("R2"),n("O","observation")],[e("R1","O"),e("R2","O")]);expect(r.distinctRecordedLineageGroups).toBe(1);});
 it("[PRV-015] one shared source among multiple sources flags dependence",()=>{const r=assessEvidenceProvenance(["E1","E2"],[b("E1","R1"),b("E2","R2")],[n("R1"),n("R2"),n("O1","observation"),n("O2","observation"),n("O3","dataset")],[e("R1","O1"),e("R1","O3"),e("R2","O2"),e("R2","O3")]);expect(r.evidencePairs[0].status).toBe("SHARED_PROVENANCE");});
 it("[PRV-016] empty selection has zero recorded lineage groups",()=>{const r=assessEvidenceProvenance([],[],[],[]);expect(r.distinctRecordedLineageGroups).toBe(0);});
+
+it("[PRV-017] repeated evidence selection is explicitly marked as the same evidence",()=>{const r=assessEvidenceProvenance(["E1","E1"],[b("E1","O1")],[n("O1","observation")],[]);expect(r.evidencePairs[0].status).toBe("SAME_EVIDENCE");expect(r.status).toBe("INCOMPLETE");});
 });
