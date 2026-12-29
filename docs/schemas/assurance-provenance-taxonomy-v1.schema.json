@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sixtoast/Anime-language-/blob/main/docs/schemas/assurance-provenance-taxonomy-v1.schema.json",
+  "title": "Assurance Provenance and Claim Taxonomy Governance v1",
+  "description": "Structural schema for provenance lineage and version-governed claim taxonomies. Structural validity does not prove statistical independence, truth or taxonomy exhaustiveness.",
+  "type": "object",
+  "required": [
+    "provenanceNodes",
+    "provenanceEdges",
+    "evidenceBindings",
+    "taxonomy",
+    "policyBinding"
+  ],
+  "properties": {
+    "provenanceNodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenanceNode"
+      }
+    },
+    "provenanceEdges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenanceEdge"
+      }
+    },
+    "evidenceBindings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceBinding"
+      }
+    },
+    "taxonomy": {
+      "$ref": "#/$defs/taxonomy"
+    },
+    "policyBinding": {
+      "$ref": "#/$defs/policyBinding"
+    },
+    "claimAssignments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claimAssignment"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenanceNode": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "lineageStatus"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "primary_source",
+            "external_record",
+            "observation",
+            "dataset",
+            "assumption",
+            "model",
+            "calibration",
+            "method",
+            "report",
+            "test_result",
+            "analysis",
+            "other"
+          ]
+        },
+        "lineageStatus": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown"
+          ]
+        },
+        "sourceIdentity": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenanceEdge": {
+      "type": "object",
+      "required": [
+        "fromEntityId",
+        "toEntityId",
+        "relation"
+      ],
+      "properties": {
+        "fromEntityId": {
+          "$ref": "#/$defs/id"
+        },
+        "toEntityId": {
+          "$ref": "#/$defs/id"
+        },
+        "relation": {
+          "enum": [
+            "derived_from",
+            "used",
+            "based_on",
+            "calibrated_by"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidenceBinding": {
+      "type": "object",
+      "required": [
+        "evidenceId",
+        "entityId"
+      ],
+      "properties": {
+        "evidenceId": {
+          "$ref": "#/$defs/id"
+        },
+        "entityId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimClass": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "definition",
+        "inclusionCriteria",
+        "exclusionCriteria",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inclusionCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "exclusionCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "status": {
+          "enum": [
+            "active",
+            "deprecated",
+            "retired"
+          ]
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "replacementClassIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "status",
+        "ownerId",
+        "authorityId",
+        "sourceRecordId",
+        "classes"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "approved",
+            "retired"
+          ]
+        },
+        "ownerId": {
+          "$ref": "#/$defs/id"
+        },
+        "authorityId": {
+          "$ref": "#/$defs/id"
+        },
+        "sourceRecordId": {
+          "$ref": "#/$defs/id"
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "effectiveUntil": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "classes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claimClass"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "policyBinding": {
+      "type": "object",
+      "required": [
+        "policyId",
+        "policyVersion",
+        "taxonomyId",
+        "taxonomyVersion",
+        "approved",
+        "requiredClassIds"
+      ],
+      "properties": {
+        "policyId": {
+          "$ref": "#/$defs/id"
+        },
+        "policyVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "taxonomyId": {
+          "$ref": "#/$defs/id"
+        },
+        "taxonomyVersion": {
+          "$ref": "#/$defs/id"
+        },
+        "authorityId": {
+          "$ref": "#/$defs/id"
+        },
+        "approved": {
+          "type": "boolean"
+        },
+        "requiredClassIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "claimAssignment": {
+      "type": "object",
+      "required": [
+        "claimId",
+        "classId"
+      ],
+      "properties": {
+        "claimId": {
+          "$ref": "#/$defs/id"
+        },
+        "classId": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

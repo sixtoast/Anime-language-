@@ -1,5 +1,7 @@
 # Research and Open Questions
 
+- [WP-B4.31 — Provenance-Aware Evidence Independence and Claim-Taxonomy Governance](wp-b4-31-provenance-aware-evidence-independence-and-claim-taxonomy-governance.md) — adds provenance ancestry traversal, shared-source detection, conservative UNKNOWN lineage, controlled taxonomy ownership/versioning, class retirement/migration rules and explicit v1/v2 schema compatibility. Adds 16 PRV and 17 TAX fixtures. Tests authored but not executed; schema meta-validation not performed. No canon change or simulation.
+
 Use this folder for linguistic research, hypotheses, comparisons, and questions that require further evidence.
 
 Separate observed evidence from interpretation and new proposals. For each substantial question, record why it matters, what evidence is available, what remains unknown, and what result would resolve it.
