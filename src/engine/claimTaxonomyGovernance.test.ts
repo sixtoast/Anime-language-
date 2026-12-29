@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import {validateClaimTaxonomy,compareTaxonomyVersions,type ClaimTaxonomy,type TaxonomyPolicyBinding} from "./claimTaxonomyGovernance";
 const cls=(id:string,more:Partial<ClaimTaxonomy["classes"][number]>={})=>({id,label:id,definition:"A defined assurance class.",inclusionCriteria:["criterion in"],exclusionCriteria:["criterion out"],status:"active" as const,...more});
-const tax=(classes=[cls("hazard")],more:Partial<ClaimTaxonomy>={}):ClaimTaxonomy=>({id:"TAX",version:"1.0.0",status:"approved",ownerId:"OWNER",authorityId:"AUTH",sourceRecordId:"SRC",classes,...more});
+const tax=(classes:ClaimTaxonomy["classes"]=[cls("hazard")],more:Partial<ClaimTaxonomy>={}):ClaimTaxonomy=>({id:"TAX",version:"1.0.0",status:"approved",ownerId:"OWNER",authorityId:"AUTH",sourceRecordId:"SRC",classes,...more});
 const pol=(more:Partial<TaxonomyPolicyBinding>={}):TaxonomyPolicyBinding=>({policyId:"POL",policyVersion:"1",taxonomyId:"TAX",taxonomyVersion:"1.0.0",authorityId:"AUTH",approved:true,requiredClassIds:["hazard"],...more});
 describe("WP-B4.31 taxonomy governance",()=>{
 it("[TAX-001] approved, version-pinned taxonomy validates",()=>expect(validateClaimTaxonomy(tax(),pol(),[],"2026-12-29T00:00:00Z").valid).toBe(true));
@@ -13,12 +13,15 @@ it("[TAX-006] retired required class is rejected",()=>expect(validateClaimTaxono
 it("[TAX-007] incomplete definition criteria are rejected",()=>expect(validateClaimTaxonomy(tax([cls("hazard",{inclusionCriteria:[]})]),pol(),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="CLASS_DEFINITION_INCOMPLETE")).toBe(true));
 it("[TAX-008] duplicate class identifiers are rejected",()=>expect(validateClaimTaxonomy(tax([cls("hazard"),cls("hazard")]),pol(),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="DUPLICATE_CLASS_ID")).toBe(true));
 it("[TAX-009] assignments to unknown classes are rejected",()=>expect(validateClaimTaxonomy(tax(),pol(),[{claimId:"C1",classId:"unknown"}],"2026-12-29T00:00:00Z").valid).toBe(false));
+it("[TAX-018] required class must be represented by a claim assignment",()=>expect(validateClaimTaxonomy(tax(),pol(),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="REQUIRED_CLASS_UNREPRESENTED")).toBe(true));
 it("[TAX-010] assignments to retired classes are rejected",()=>expect(validateClaimTaxonomy(tax([cls("hazard",{status:"retired"})]),pol({requiredClassIds:[]}),[{claimId:"C1",classId:"hazard"}],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-011] taxonomy not yet effective is rejected",()=>expect(validateClaimTaxonomy(tax([],{effectiveFrom:"2027-01-01T00:00:00Z"}),pol({requiredClassIds:[]}),[],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-012] expired taxonomy is rejected",()=>expect(validateClaimTaxonomy(tax([],{effectiveUntil:"2026-01-01T00:00:00Z"}),pol({requiredClassIds:[]}),[],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-013] semantic redefinition cannot reuse class ID",()=>{const a=tax(),b=tax([cls("hazard",{definition:"A different meaning."})],{version:"2.0.0"});expect(compareTaxonomyVersions(a,b).some(x=>x.code==="SEMANTIC_REDEFINITION_REUSES_CLASS_ID")).toBe(true);});
 it("[TAX-014] removed class requires retained retirement record",()=>expect(compareTaxonomyVersions(tax(),tax([],{version:"2.0.0"})).some(x=>x.code==="CLASS_REMOVED_WITHOUT_TOMBSTONE")).toBe(true));
 it("[TAX-015] retirement requires replacement or rationale",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired"})],{version:"2.0.0"})).some(x=>x.code==="RETIREMENT_WITHOUT_REPLACEMENT")).toBe(true));
+it("[TAX-019] explicit retirement rationale permits no-replacement retirement",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired",retirementRationale:"No longer applicable under the revised scope."})],{version:"2.0.0"})).some(x=>x.code==="RETIREMENT_WITHOUT_REPLACEMENT")).toBe(false));
+it("[TAX-020] invalid effective timestamps are rejected",()=>expect(validateClaimTaxonomy(tax([],{effectiveFrom:"not-a-date"}),pol({requiredClassIds:[]}),[],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-016] retirement replacement must exist",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired",replacementClassIds:["missing"]})],{version:"2.0.0"})).some(x=>x.code==="UNKNOWN_REPLACEMENT_CLASS")).toBe(true));
 it("[TAX-017] version must increment for changed taxonomy",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired"})])).some(x=>x.code==="VERSION_NOT_INCREMENTED")).toBe(true));
 });

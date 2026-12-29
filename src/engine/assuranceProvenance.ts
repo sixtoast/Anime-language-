@@ -127,7 +127,8 @@ export function assessEvidenceProvenance(
     if (!lineage.complete) unknownEvidenceIds.push(evidenceId);
   }
   const evidencePairs:EvidencePairAssessment[]=[];
-  const ids=unique(evidenceIds);
+  if (unique(evidenceIds).length!==evidenceIds.length) issues.push("Evidence selection contains duplicate identifiers; repeated records are not independent evidence.");
+  const ids=evidenceIds;
   for (let i=0;i<ids.length;i++) for (let j=i+1;j<ids.length;j++) {
     const left=ids[i],right=ids[j],l=lineages.get(left),r=lineages.get(right);
     if (left===right) evidencePairs.push({leftEvidenceId:left,rightEvidenceId:right,status:"SAME_EVIDENCE",sharedSourceIds:[]});
