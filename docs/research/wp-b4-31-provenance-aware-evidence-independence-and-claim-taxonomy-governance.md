@@ -99,7 +99,7 @@ Each class requires:
 - active/deprecated/retired status;
 - optional mandatory designation and replacement IDs.
 
-A decision-policy binding must identify the exact taxonomy ID and version. It also requires policy identity/version, authority, approval and required class IDs.
+A decision-policy binding must identify the exact taxonomy ID and version. Any taxonomy class marked mandatory must also appear in the policy's required-class list, and each policy-required class must be represented by at least one claim assignment in the evaluated graph. It also requires policy identity/version, authority, approval and required class IDs.
 
 A taxonomy that is draft, retired, outside its effective period, missing governance metadata or not exactly version-matched to the policy cannot govern an acceptance decision.
 
@@ -146,7 +146,7 @@ The example introduces no temperature threshold, mana coefficient, physical law 
 
 The provenance evaluator adds PRV-001–PRV-017 covering common ancestry, distinct recorded lineages, canonical source identity, missing bindings, partial/unknown lineage, cycles, dangling references, invalid terminal artefact kinds, duplicate bindings/nodes and multi-source overlap.
 
-The taxonomy evaluator adds TAX-001–TAX-020 covering approval, governance metadata, version pinning, required class coverage, inactive classes, incomplete definitions, duplicate IDs, invalid assignments, effective periods, semantic redefinition, retirement and replacement references.
+The taxonomy evaluator adds TAX-001–TAX-022 covering approval, governance metadata, version pinning, required class coverage, inactive classes, incomplete definitions, duplicate IDs, invalid assignments, effective periods, semantic redefinition, retirement and replacement references.
 
 These are authored Vitest fixtures. They have not been executed in this environment.
 

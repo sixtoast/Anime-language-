@@ -50,6 +50,7 @@ export function validateClaimTaxonomy(
     if(!c.id||!c.label||!c.definition||!c.inclusionCriteria.length||!c.exclusionCriteria.length)
       add("CLASS_DEFINITION_INCOMPLETE","Class "+(c.id||"(blank)")+" requires a definition and inclusion/exclusion criteria.");
   }
+  for (const c of taxonomy.classes) if(c.mandatory===true && !policy.requiredClassIds.includes(c.id)) add("MANDATORY_CLASS_NOT_REQUIRED_BY_POLICY","Mandatory taxonomy class "+c.id+" is not included in the policy required-class list.");
   const resolved:string[]=[];
   const assignedClassIds=new Set(assignments.map(a=>a.classId));
   for(const id of policy.requiredClassIds) {
@@ -74,7 +75,8 @@ export function compareTaxonomyVersions(previous:ClaimTaxonomy,next:ClaimTaxonom
   if(previous.id!==next.id) return [{code:"TAXONOMY_ID_CHANGED",message:"Version comparison requires the same stable taxonomy ID."}];
   const contentChanged=JSON.stringify(previous.classes)!==JSON.stringify(next.classes) ||
     previous.ownerId!==next.ownerId || previous.authorityId!==next.authorityId ||
-    previous.sourceRecordId!==next.sourceRecordId || previous.status!==next.status;
+    previous.sourceRecordId!==next.sourceRecordId || previous.status!==next.status ||
+    previous.effectiveFrom!==next.effectiveFrom || previous.effectiveUntil!==next.effectiveUntil;
   if(previous.version===next.version && contentChanged) issues.push({code:"VERSION_NOT_INCREMENTED",message:"Changed taxonomy content must not reuse the same version identifier."});
   const after=new Map(next.classes.map(c=>[c.id,c]));
   for(const old of previous.classes) {

@@ -24,4 +24,7 @@ it("[TAX-019] explicit retirement rationale permits no-replacement retirement",(
 it("[TAX-020] invalid effective timestamps are rejected",()=>expect(validateClaimTaxonomy(tax([],{effectiveFrom:"not-a-date"}),pol({requiredClassIds:[]}),[],"2026-12-29T00:00:00Z").valid).toBe(false));
 it("[TAX-016] retirement replacement must exist",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired",replacementClassIds:["missing"]})],{version:"2.0.0"})).some(x=>x.code==="UNKNOWN_REPLACEMENT_CLASS")).toBe(true));
 it("[TAX-017] version must increment for changed taxonomy",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard",{status:"retired"})])).some(x=>x.code==="VERSION_NOT_INCREMENTED")).toBe(true));
+
+it("[TAX-021] mandatory taxonomy classes must be required by the policy",()=>expect(validateClaimTaxonomy(tax([cls("hazard",{mandatory:true})]),pol({requiredClassIds:[]}),[],"2026-12-29T00:00:00Z").issues.some(x=>x.code==="MANDATORY_CLASS_NOT_REQUIRED_BY_POLICY")).toBe(true));
+it("[TAX-022] changing effective period requires a new taxonomy version",()=>expect(compareTaxonomyVersions(tax(),tax([cls("hazard")],{effectiveUntil:"2027-01-01T00:00:00Z"})).some(x=>x.code==="VERSION_NOT_INCREMENTED")).toBe(true));
 });
