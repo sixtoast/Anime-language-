@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/sixtoast/Anime-language-/blob/feat/v1-9-fixture-coverage-audit-2026-11-11/docs/schemas/assurance-argument-model-v2.schema.json",
+  "$id": "https://github.com/sixtoast/Anime-language-/blob/main/docs/schemas/assurance-argument-model-v2.schema.json",
   "title": "Assurance Argument Model v2",
   "description": "Additive recursive assurance graph, defeater scope and decision policy schema. Structural validity does not establish real-world truth or policy exhaustiveness.",
   "type": "object",
@@ -390,5 +390,8 @@
       "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "x-legacyIds": [
+    "https://github.com/sixtoast/Anime-language-/blob/feat/v1-9-fixture-coverage-audit-2026-11-11/docs/schemas/assurance-argument-model-v2.schema.json"
+  ]
 }
