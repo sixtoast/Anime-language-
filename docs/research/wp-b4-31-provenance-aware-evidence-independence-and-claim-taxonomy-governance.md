@@ -22,7 +22,7 @@ The stage establishes:
 - explicit policy binding to an exact taxonomy version;
 - a stable schema identifier path and a documented v1/v2 migration boundary.
 
-The implementation is additive. WP-B4.29's premise evaluator and WP-B4.30's recursive graph evaluator remain separate modules.
+The implementation is additive. WP-B4.29's premise evaluator and WP-B4.30's recursive graph evaluator remain separate modules. During integration, the WP-B4.30 source's literal escaped-newline artefacts were normalised to actual line breaks without changing evaluator rules. The v2 schema identifier was also normalised to the repository's stable main-path identifier, retaining its former branch-qualified identifier as a legacy alias.
 
 ## 2. Three graphs remain distinct
 
