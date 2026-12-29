@@ -187,3 +187,53 @@ The registry is ready to support candidate incantations only when:
 - **Executable tests run:** 0
 - **Candidate fixtures authored:** 4 semantic prompts
 - **Next step:** settle a narrow, version-scoped contract for one small operator subset, beginning with KWAM/KWAT and the distinction between NES and SIMA; then produce fixtures in the syntax actually supported by the project tools.
+
+
+## 12. Reconciliation addendum — 2026-12-29
+
+**Scope:** Reconcile the six Formal operational forms against `docs/canon/arcane-language-v3.0-L.md` and the later locked incantation-layer specification.  
+**Canon effect:** No change to Arcane v3.0-L. This addendum corrects the registry's status description in light of Incantations v1.0.
+
+### 12.1 Source findings
+
+1. `arcane-language-v3.0-L.md` §§1–20 contains the core inventory but does not list KREN, TRAK, FREM, SHREN, BRAN or VARE. Its §20 explicitly records the six-form cross-document gap. Their omission is not a deletion or rejection.
+2. `magic-system-v3.0.md` §13 lists the six forms and glosses: KREN establish; TRAK alter; FREM maintain; SHREN release; BRAN couple; VARE prefer.
+3. `sources/originals/Arcane_Lexicon_v5_draft.csv` records each as VERB / Formal / CANON and cites “Magic v3.0 §26”. This conflicts with the section locator in the current checked-in Magic System v3.0 file, where the list appears in §13. Preserve the lexical evidence, but treat the exact source-section provenance as unresolved until the original source edition is recovered.
+4. `arcane-incantations-v1.0-foundation.md` is later **LOCKED DESIGN CANON** for a bounded modern Formal incantation layer. It expressly preserves source-vocabulary status and does not rewrite v3.0-L or claim complete historical grammar.
+
+### 12.2 Reconciled operator status
+
+| Form | Source gloss | v1.0 bounded incantation design | Remaining limits |
+|---|---|---|---|
+| KREN | establish | `kren TARGET STATE-SPECIFICATION` | Target/state encoding and physical feasibility remain separately unresolved. Not “create matter”. |
+| TRAK | alter | `trak TARGET CURRENT-STATE NEW-STATE` | Current-state identification and valid transition mechanism required. Not an unrestricted “change anything”. |
+| FREM | maintain | `frem TARGET STATE-SPECIFICATION` | Duration, resources, disturbances, termination and recovery are not inferred. |
+| SHREN | release | `shren TARGET RELEASE-SPECIFICATION` | The releasable attachment/constraint/maintained state must be identified. Not universal cancellation or reversal. |
+| BRAN | couple | `bran COUPLING-CATEGORY PARTICIPANT-A PARTICIPANT-B` | Category and two distinct resolvable participants required by v1.0; coupling does not prove feasibility or guarantee an effect. |
+| VARE | prefer | Preference/selection operator only | No complete operand schema, ranking algorithm, tie policy or unknown/infeasible-candidate behaviour is licensed by v1.0. It cannot override hard constraints or guarantee success. |
+
+The v1.0 schemata are locked design for the **incantation layer**, not recovered historical signatures for every register or a complete general Arcane grammar. Their placeholder labels are semantic slots, not literal lexical forms. Do not transfer them into the v3.0-L core operator inventory without a separate approved versioned decision.
+
+### 12.3 Coupling categories and role markers
+
+The v5 lexicon records the Formal / CANON coupling-category forms `hə` (mana), `he` (matter), `ha` (energy), `hu` (living), `hi` (information), and `ho` (field), with source citation v2.0. It also records `po` (position role), `fo` (direction role), and `lo` (movement role). Incantations v1.0 licenses these as typed slots in its bounded design. Their source glosses alone do not establish a productive morphology or a universal physical coupling contract.
+
+### 12.4 Status correction to this registry
+
+The earlier table in §6 correctly preserved the six forms but labelled all six simply UNKNOWN-SIGNATURE / blocked. That is now too coarse:
+
+- **Source lexical status:** Formal / CANON in the inspected v5 draft lexicon, with a section-reference discrepancy noted above.
+- **v3.0-L core-inventory status:** absent; explicitly identified as a cross-document gap.
+- **Incantations v1.0 design status:** LOCKED DESIGN CANON for the bounded schemata and semantic limits in §12.2.
+- **Complete general signatures / executable semantics:** not established. No parser, spell evaluator, physical simulation or independent-speaker validation is claimed by these documents.
+
+Therefore, the six forms are not merely proposals, but neither are they fully specified executable operators. Preserve the distinction between lexical source status, bounded incantation design status, and implementation/validation status.
+
+### 12.5 Required follow-up
+
+- Recover the exact Magic v3.0 source edition or original §26 passage to resolve the §13/§26 locator discrepancy.
+- Define VARE's bounded candidate/criterion representation, tie and unknown handling, and hard-constraint precedence before assigning it a formal signature.
+- Do not re-open the already locked v1.0 schemata for KREN, TRAK, FREM, SHREN and BRAN absent contradictory primary-source evidence or a concrete defect.
+- Keep v3.0-L unchanged; any future integration into its core inventory requires an explicit versioned decision.
+
+**Validation:** Documentary cross-check only. No tests were run; no executable behaviour is claimed.
