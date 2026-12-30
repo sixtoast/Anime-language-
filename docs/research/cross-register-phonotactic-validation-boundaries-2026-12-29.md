@@ -211,3 +211,18 @@ Until then, keep the validators separate. Do not add a universal SSP gate, infer
 - Morelli, “The Relative Harmony of /s+Stop/ Onsets”, Cambridge University Press: https://www.cambridge.org/core/books/abs/syllable-in-optimality-theory/relative-harmony-of-sstop-onsets-obstruent-clusters-and-the-sonority-sequencing-principle/E12AC7921847644489201B7AF376493A
 - Jacques, “Japhug”, Journal of the International Phonetic Association: https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/japhug/43655E5173C6EB3D264F9512E64B8904
 - “Nasal consonants, sonority and syllable phonotactics”, Phonology, Cambridge University Press: https://www.cambridge.org/core/journals/phonology/article/nasal-consonants-sonority-and-syllable-phonotactics-the-dual-nasal-hypothesis/3F2E6D33E0A42D6E56C096B55A5CFCBC
+
+
+## 8. Research update — gradient sonority evidence (2026-12-30)
+
+A recent peer-reviewed-ahead-of-print study provides a useful refinement to the diagnostic discussion above:
+
+Garcia, Rowena, Ludger Paschen and Natalie Boll-Avetisyan (2026), “Gradience in Sonority Sequencing: Evidence From German and Russian”, *Language and Speech*, published online 12 August 2026. DOI: https://doi.org/10.1177/00238309261464575. PubMed record: https://pubmed.ncbi.nlm.nih.gov/42587404/.
+
+The abstract reports corpus-based lexical statistics and attestedness analyses for German and Russian. Greater sonority distance predicted higher cluster type frequency and attestedness probability in the reported analyses, but the relationship differed for sibilant-initial clusters. The authors interpret the results as evidence that sonority sequencing can be gradient even in languages that contain apparent SSP violations.
+
+**Applicability:** this strengthens the case for treating sonority as a graded research diagnostic rather than a binary legality oracle. It also motivates keeping sibilant-initial clusters separately annotated in any future empirical cluster analysis, rather than silently scoring them with an undifferentiated rule.
+
+**Limitations:** the study analyses German and Russian, not this constructed language. Its reported corpus patterns do not supply an Anime-language sonority hierarchy, cluster inventory, syllabification, frequency threshold, or acceptance rule. The result must not be converted into a numeric score or rejection threshold without language-specific evidence and an approved design decision. The study is cited as research evidence only; no canon or implementation change follows.
+
+**Updated research conclusion:** if a source-backed cluster inventory is later assembled, sonority may be recorded as a diagnostic feature alongside register, stratum, position, source provenance and attestation status. It must not replace those fields or determine REJECT when the language-specific inventory is simply unknown.
