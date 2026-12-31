@@ -138,7 +138,7 @@ These forms occur as lexical content in the inspected specifications. This table
 
 Fresh public research located for this run:
 
-1. **A typology of denominal verb formation strategies**, *Language and Linguistics Compass*, first published 20 April 2024. This typological review examines overt strategies across a 222-language sample and treats productivity, semantic effects, morphological status and base properties as separate questions. It supports the audit's refusal to infer a general noun-to-verb operation from a few lexical examples. It does not prescribe a Modern Vernacular derivational system. https://doi.org/10.1111/lnc3.12514
+1. **Simone Mattiola and Andrea Sansò**, “A typology of denominal verb formation strategies”, *Language and Linguistics Compass*, first published 20 April 2024. This typological review examines overt strategies across a 222-language sample and treats productivity, semantic effects, morphological status and base properties as separate questions. It supports the audit's refusal to infer a general noun-to-verb operation from a few lexical examples. It does not prescribe a Modern Vernacular derivational system. https://doi.org/10.1111/lnc3.12514
 
 2. **Temuulen Khishigsuren, Terry Regier, Ekaterina Vylomova and Charles Kemp, 2025**, “A computational analysis of lexical elaboration across languages”, PNAS, published 15 April 2025. The authors introduce BILA, a dataset of 1,574 bilingual dictionaries, and test claims about lexical elaboration across languages. It offers a possible future method for investigating semantic-domain coverage, but dictionary counts alone cannot establish the naturalness or productivity of a constructed language's morphology. https://doi.org/10.1073/pnas.2417304122
 
