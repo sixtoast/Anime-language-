@@ -308,3 +308,48 @@ No such corpus analysis or speaker experiment is claimed in this update.
 ### Architecture conclusion
 
 The earlier recommendation is retained but sharpened: **sonority is a diagnostic dimension, not a substitute for source-backed phonotactic legality**. If a future dataset is large enough, gradient frequency/attestation analysis may be useful as a separate research layer. It must not silently change the expected status of a canonical fixture.
+
+
+## 11. Orthographic overlap, lexical identity and constructional interpretation
+
+The Modern Vernacular lexical index in PR #21 exposes an additional integration concern: a repeated written form is not necessarily one unrestricted lexical entry, and a shared source form does not by itself prove shared grammar.
+
+Examples grounded in the inspected canon:
+
+| Form | Source-backed uses | Required boundary |
+|---|---|---|
+| du | Modern v1.2 transfer SOURCE particle; digit 7 in the bounded v2.4–v2.6 numeric constructions | Resolve by licensed construction and slot; do not globally classify every occurrence as a particle or numeral |
+| ka | Modern v1.2 RECIPIENT particle; Formal v3.0-L spatial axis label KA (−Z) | Keep register and construction provenance; do not infer a cross-register bridge |
+| ma / MA | Modern v2.6 LENGTH unit and the v3.0-L unit MA (metre); v3.0-L explicitly rules out using MA for SELF | Preserve the shared metre source and the explicit lexical collision decision; do not introduce a self reading |
+
+The ka comparison is a **potential orthographic overlap**, not a claim that case is phonemic or that upper/lower case is semantically contrastive. The inspected specifications do not establish a general case-sensitivity policy. A future orthographic specification must state how display capitalisation, canonical spelling and token normalisation interact before a validator can treat ka and KA as distinct or identical.
+
+### Validation implications
+
+A future lexical/orthographic audit should retain separate fields for:
+
+- surface spelling;
+- phonemic representation, when source-backed;
+- register and historical/formal stratum;
+- lexical or grammatical category;
+- construction/slot licensing;
+- source rule and version;
+- source-provenance status;
+- case/normalisation policy, where specified;
+- attested examples and counterexamples.
+
+Do not key lexical identity on spelling alone. Do not resolve a collision by renaming a form when the existing canon already licenses context-bounded uses. Conversely, do not assume context will always disambiguate: a fixture must test any real ambiguity in a fully specified construction.
+
+### Proposed adversarial fixtures — not executed
+
+| ID | Scenario | Expected QA treatment |
+|---|---|---|
+| ORTH-COLL-01 | du appears in the v1.2 transfer-item/source construction | Interpret only under the v1.2 licensed role frame |
+| ORTH-COLL-02 | du appears in the v2.4/v2.6 numeric slot | Interpret as digit 7 only in the specified numeric construction |
+| ORTH-COLL-03 | du occurs outside either licensed construction | Do not guess; mark unresolved or reject only if a governing rule explicitly requires rejection |
+| ORTH-COLL-04 | ka appears in Modern Vernacular transfer syntax | Keep the Modern RECIPIENT role; do not substitute Formal spatial-axis semantics |
+| ORTH-COLL-05 | ka/KA are normalised across case | Do not decide equivalence until orthographic case policy is recovered or approved |
+| ORTH-COLL-06 | ma appears as a Modern quantity unit | Interpret as the metre unit in the licensed quantity phrase; never infer SELF |
+| ORTH-COLL-07 | A shared unit token appears in a Modern quantity phrase | Preserve its source provenance while applying the Modern construction's bounded syntax |
+
+These are proposed QA cases derived from current source rules. They have not been added to an executable suite and do not change any lexical or orthographic canon.
