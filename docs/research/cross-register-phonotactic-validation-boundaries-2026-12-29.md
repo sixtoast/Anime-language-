@@ -226,3 +226,85 @@ The abstract reports corpus-based lexical statistics and attestedness analyses f
 **Limitations:** the study analyses German and Russian, not this constructed language. Its reported corpus patterns do not supply an Anime-language sonority hierarchy, cluster inventory, syllabification, frequency threshold, or acceptance rule. The result must not be converted into a numeric score or rejection threshold without language-specific evidence and an approved design decision. The study is cited as research evidence only; no canon or implementation change follows.
 
 **Updated research conclusion:** if a source-backed cluster inventory is later assembled, sonority may be recorded as a diagnostic feature alongside register, stratum, position, source provenance and attestation status. It must not replace those fields or determine REJECT when the language-specific inventory is simply unknown.
+
+
+## 10. Research update — empirical gradience and measurement scope (2026-12-31)
+
+### Source
+
+Rowena Garcia, Ludger Paschen and Natalie Boll-Avetisyan, “Gradience in Sonority Sequencing: Evidence From German and Russian”, *Language and Speech*, first published online **12 August 2026**.
+
+- DOI: https://doi.org/10.1177/00238309261464575
+- Publisher record: https://journals.sagepub.com/doi/10.1177/00238309261464575
+- PubMed record: https://pubmed.ncbi.nlm.nih.gov/42587404/
+
+### What the study tested
+
+The authors examined word-initial two-consonant (CC) clusters in German and Russian. They used two different lexical measures:
+
+1. **Type frequency:** how many lexical types occur with a cluster type.
+2. **Probability of attestedness:** whether a logically possible cluster type is represented in the language's lexical data.
+
+The distinction matters. These are not interchangeable outcomes and neither is a direct speaker-judgement measure of acceptability.
+
+The reported results are also more specific than a blanket claim that sonority is simply gradient:
+
+- For type frequency, greater sonority difference predicted higher frequency among non-sibilant-initial clusters in both languages; the same relationship was not significant for sibilant-initial clusters.
+- For attestedness, greater sonority difference predicted a higher probability of a cluster being attested in both sibilant- and non-sibilant-initial groups, with a weaker effect for sibilant-initial clusters.
+- The authors therefore treat initial sibilant status as a relevant factor, and the two outcome measures do not produce identical patterns.
+
+### Applicability to Anime Language
+
+This is evidence that a sonority-based tendency can be quantitatively gradient within languages that also contain cluster types that do not conform to a simple rising-sonority generalisation. It supports keeping a descriptive sonority diagnostic separate from a categorical legality inventory.
+
+It does **not** supply Anime Language's permitted clusters, nor does it establish a universal numeric scoring rule. The study is limited to word-initial CC clusters in German and Russian. It does not directly establish rules for:
+
+- word-final codas or medial clusters;
+- CCC or more complex clusters;
+- vowel sequences;
+- morpheme-boundary resyllabification;
+- Formal Construction-foot morphology;
+- Formal Arcane or Modern Vernacular acceptability.
+
+Its results also do not authorise a universal exemption for sibilant-initial clusters: the attestedness analysis still found a sonority-difference effect in that group, although weaker.
+
+### Revised validation separation
+
+Future language QA should keep at least these outputs distinct:
+
+| Output | Question answered | Evidence needed |
+|---|---|---|
+| LEGALITY | Is this form licensed by the applicable versioned inventory/rule? | Canonical positional and cluster rules |
+| ATTESTATION | Is this cluster actually represented in the documented lexicon/corpus? | Versioned, stratum-tagged lexical/corpus data |
+| FREQUENCY | How often does the pattern occur in a defined dataset? | Reproducible corpus counts and denominator |
+| SONORITY_PROFILE | What descriptive sonority contour does the candidate have under a declared analysis? | Declared segment classes/scale and syllabification |
+| NATURALNESS_REVIEW | How acceptable or pronounceable is it to speakers? | Explicit elicitation or speaker-review evidence |
+
+A missing attestation is not automatically a phonotactic violation. A sonority profile is not a legality verdict. A high frequency in a small or curated lexicon is not evidence of broad naturalness. A mechanically accepted form is not proof of pronounceability.
+
+### Alternatives and disposition
+
+| Approach | Disposition |
+|---|---|
+| Use a universal SSP hard filter to accept/reject all clusters | **Do not implement**; the study and broader literature show language-specific behaviour and outcome-sensitive effects |
+| Use one numeric sonority scale as canon | **Do not implement**; the study's analysis depends on a declared hierarchy, and competing scales remain in the literature |
+| Add sonority as a descriptive annotation after a candidate's segments and syllable position are known | **Potential research tool**, not a canon rule |
+| Build categorical validation from recovered, register/stratum-specific inventories | **Preferred implementation path**, once source evidence is complete |
+| Infer Modern Vernacular legality from selected shared unit/digit forms | **Do not infer**; lexical sharing does not establish full phonotactic inheritance |
+
+### Experiment proposal — not yet run
+
+After the applicable inventories and a sufficiently representative corpus are recovered, a future analysis may report onset-cluster counts by register/stratum and initial-sibilant status. It should publish:
+
+- the exact corpus snapshot and inclusion/exclusion rules;
+- unique cluster types and token counts separately;
+- attested versus merely combinatorially possible clusters;
+- the declared sonority hierarchy and sensitivity to alternative hierarchies;
+- sample-size limitations and missing-data treatment;
+- results separately for each stratum rather than pooling them.
+
+No such corpus analysis or speaker experiment is claimed in this update.
+
+### Architecture conclusion
+
+The earlier recommendation is retained but sharpened: **sonority is a diagnostic dimension, not a substitute for source-backed phonotactic legality**. If a future dataset is large enough, gradient frequency/attestation analysis may be useful as a separate research layer. It must not silently change the expected status of a canonical fixture.
