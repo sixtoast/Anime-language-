@@ -214,3 +214,17 @@ The pilot succeeds only when another reviewer can trace each inventory row to it
 5. Only after review, derive source-backed positive, negative and unresolved fixtures. Do not create a universal cluster generator from the template.
 
 **Decision:** adopt the Phonotacticon paper as a methodological reference only. No Anime Language phonotactic canon or implementation rule is changed.
+
+
+### 8.7 Canon-status discrepancy: “locked phonotactics” versus recovered detail
+
+The v3.0-L document's §19 lists phonotactics among the areas labelled locked or structurally locked. However, its §14, as currently recovered in the repository, supplies the phoneme inventory and broad syllable template but not a full positional inventory of legal onset, nucleus and coda sequences.
+
+These statements must both be preserved:
+
+- **Canon status claim:** the source labels phonotactics locked/structurally locked.
+- **Recovered-document coverage:** the checked-in v3.0-L text does not expose a complete sequence-by-position table.
+
+This is a source-recovery/coverage discrepancy, not permission to declare phonotactics non-canonical, reopen the whole phonology, or invent missing distributions. The next audit must determine whether the detailed table exists in an earlier source, an attached appendix, a separate canon file, or was never included in the recovered v3.0-L document. Until then, record the missing positional detail as **NOT RECOVERED**, not as a proposed canon change or proof that no rule exists.
+
+**Required review question:** Can the Formal Arcane source owner provide the primary source location for the locked positional phonotactic inventory (or confirm that only the broad template was supplied in the recovered canon)? This is a provenance question before it is a design question.
