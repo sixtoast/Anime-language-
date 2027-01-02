@@ -137,3 +137,80 @@ These are evidence snapshots, not merge approvals. No PR is merged by this docum
 **Decision status:** no canon change proposed or made.  
 **Naturalness status:** not independently established.  
 **Executable tests:** no new tests added by this documentation-only increment.
+
+
+## 8. Research update — source-backed phonotactic inventory method (2027-01-02)
+
+### 8.1 New reference
+
+Joo, I. & Hsu, Y. (2025). “Phonotacticon: a cross-linguistic phonotactic database.” *Linguistic Typology* 29(2), 405–431. DOI: https://doi.org/10.1515/lingty-2023-0094
+
+Publisher record: https://www.degruyterbrill.com/document/doi/10.1515/lingty-2023-0094/html
+
+The study describes Phonotacticon 1.0, a database of syllabic phonotactic profiles for 516 Eurasian spoken lects. Its profile separates:
+- phonemic inventory;
+- tonemic inventory;
+- onset forms;
+- nucleus forms;
+- coda forms.
+
+The authors treat onset, nucleus and coda sequences as separate inventory fields, rather than deriving all legal combinations from a maximum syllable template. They also document how source grammars are interpreted when they provide only word-edge clusters or positional segment sets.
+
+### 8.2 Methodological details relevant to Anime Language
+
+The paper records several evidence-coding decisions that are important warnings for our own crosswalk:
+
+1. If a source says a consonant occurs word-initially or in onset position, the database generally assumes it can occur as a singleton onset unless the source says otherwise. The authors explicitly acknowledge this assumption can be false.
+2. If a source gives two sets of consonants that may combine into a complex onset but does not enumerate all pairings, the database records a bracketed class pattern rather than claiming every Cartesian-product combination is attested.
+3. Where syllable-level information is absent, the authors interpret word-initial, word-medial and word-final evidence using a stated procedure. That is a methodological reconstruction, not direct source wording.
+4. Null onset and null coda are represented distinctly. Absence of a coda must not be conflated with missing coda evidence.
+5. The database's first version covers the Eurasian macroarea, so it is a valuable comparative method but not a universal sample of all spoken lects.
+
+### 8.3 Applicability and limitations
+
+**Applicable:** the Anime Language crosswalk should record each source's exact granularity: explicit sequence, segment class, word-edge observation, syllable-position statement, or inference. It should not turn a class-level statement into a list of every possible cluster.
+
+**Not applicable as direct canon:** Phonotacticon does not provide any Anime Language phoneme distribution, legal cluster, syllabification, stress rule, or register inheritance. Its coding assumptions must not be silently imported as project rules.
+
+**Limitation:** a descriptive database can make explicit coding choices to achieve comparability. Our canon-recovery task has a stricter requirement: preserve what the source actually states and label any reconstruction as an inference requiring approval.
+
+### 8.4 Revised evidence-record proposal
+
+For each stratum-specific onset, nucleus or coda claim, record:
+
+| Field | Meaning |
+|---|---|
+| `register` | Formal Arcane, Modern Vernacular, or another explicitly named register |
+| `stratum` | Exact historical/morphological/design layer |
+| `sourcePath` and `sourceVersion` | Repository source and version |
+| `sourceLocator` | Exact section, table, row or page |
+| `position` | ONSET, NUCLEUS, CODA, WORD_INITIAL, WORD_MEDIAL or WORD_FINAL |
+| `sequence` | Exact ordered phoneme sequence, only if supplied |
+| `evidenceKind` | EXPLICIT_SEQUENCE, EXPLICIT_CLASS, EXAMPLE, COUNTEREXAMPLE, WORD_EDGE or INFERENCE |
+| `inferenceRule` | Required when the record is an inference; otherwise absent |
+| `evidenceStatus` | CONFIRMED, CONFLICTED or UNRESOLVED |
+| `reviewStatus` | NOT_REVIEWED, REVIEWED or APPROVAL_REQUIRED |
+
+This is a research-record proposal, not a new runtime schema or phonological rule. In particular, an EXPLICIT_CLASS record must not be expanded into all member combinations unless the source explicitly licenses that expansion.
+
+### 8.5 Experiments and exit criteria
+
+Before building a validator, run a source-recovery pilot on one bounded stratum:
+- extract only claims with exact source locators;
+- include positive and negative examples where the source provides them;
+- retain class-level statements without expanding them;
+- separate syllable-position evidence from word-edge evidence;
+- record unresolved source contradictions without choosing a preferred form;
+- have the relevant specialist verify the extraction.
+
+The pilot succeeds only when another reviewer can trace each inventory row to its source and distinguish direct evidence from inference. It does not require inventing missing forms or achieving exhaustive coverage.
+
+### 8.6 Updated next-run handoff
+
+1. Recover the Phase 4/5 Construction-foot source records from the Formal Arcane specialist branch and preserve their narrower stratum.
+2. Build the pilot crosswalk with explicit evidence granularity and exact source locators.
+3. Compare that pilot against the Arcane v3.0-L broad template without treating either as a substitute for the other.
+4. Keep Modern Vernacular inventory claims separate until its own primary sources supply equivalent evidence.
+5. Only after review, derive source-backed positive, negative and unresolved fixtures. Do not create a universal cluster generator from the template.
+
+**Decision:** adopt the Phonotacticon paper as a methodological reference only. No Anime Language phonotactic canon or implementation rule is changed.
